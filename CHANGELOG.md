@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 1.2.0 · 2026-12-04
+
+据老朱提供的知乎小说素材包（2026-12-04 筛选）作短篇向增补。只迁对一次读完的文学短篇有用的写法，用自己的话改写；不迁注水教程、签约数字、拆文原文。
+
+- 新增 references/pack-supplements-short.md：开篇进入方式、悬念/伏笔/铺垫、推理公平竞赛工作版、反注水征象。
+- 更新 SKILL.md（1.2.0，第 3.1 步、第 4 步第 10 条、加载顺序）、references/revision-checklist.md（常见病表增补）、README.md 文件索引。
+- 未改动：与 story-short-write 的分界、五道门名称、描述触发词、公开 README 保留。
+
+
 ## 1.1.0 · 2026-12-02
 
 - 新增 references/glossary-index.md 与 references/glossary/（short-forms、short-craft、narratology、rhetoric、publishing 五张词表共 196 条，加 ol-sources.md、sources-wr.md 来源表）：词库中与文学短篇相关的行按需加载，与大纲节奏、正文主笔分册重叠的词条按定义合并，来源编号各自保留；词库 S##/KB 来源编号无法核实，平台数字标「未核实」，社区口径写「社区说法」。

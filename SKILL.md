@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.1.0"
-  updated: "2026-12-02"
+  version: "1.2.0"
+  updated: "2026-12-04"
 description: >-
   文学短篇与微型小说的构思、写作与修订，产出可一次读完的短篇、骨架或修订意见，内含修订清单、写作罗盘、五道门自检与术语表。用户说「帮我写一篇短篇」「写个微型小说」「改这篇短篇」「按文学短篇的路子写」「按写作罗盘来改」「将当前小说导出到
   word
@@ -85,7 +85,7 @@ description: >-
 
 尽量中途起事：从已经承压的此刻进入，不要从家世、天气或设定说明写起。先立一个具体的人，写他的处境，不写离他尚远的身份简介。必要前史用极短的回顾、一句对话、一个物件带出。
 
-开头三段若是「时间地点 + 世界规则 + 身份说明」的信息墙，视为否决，推倒重写。初稿若有「清嗓子」的前两页，修订时优先砍掉。可用承诺卡回检开头是否已经立住。
+开头三段若是「时间地点 + 世界规则 + 身份说明」的信息墙，视为否决，推倒重写。可选用的进入方式（怎么办 / 为什么 / 进行式 / 短楔子）见 `references/pack-supplements-short.md`。初稿若有「清嗓子」的前两页，修订时优先砍掉。可用承诺卡回检开头是否已经立住。
 
 ### 3.2 让每一处朝向那一次变化
 
@@ -130,6 +130,7 @@ description: >-
 7. 搜「其实」「毕竟」「他没有别的办法」一类裁决句，能删则删。
 8. 朗读一遍，改拗口处；删掉只有自己才懂的生造表达。
 9. 过一遍 `references/self-check-short.md` 的五道门（第一眼 / 同路人 / 下一章 / 一口气 / 长记忆）：每条只判过/不过，写不出具体句子即不过；开头只查第一道门。
+10. 需要时对照 `references/pack-supplements-short.md`：注水征象、伏笔是否过多、推理是否公平。
 
 不要为了凑某个未经验证的「市场字数」注水。若目标刊物有已核实的公开上限，修订时向清晰与统一效果收紧，而不是向字数填充。
 
@@ -154,7 +155,7 @@ description: >-
 - 写中文文学短篇或微型小说：加读 `references/chinese-short-story-tradition.md`
 - 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`
 - 钉骨架或处理残缺/越界请求：对照 `references/examples.md`
-- 改定稿：`references/revision-checklist.md`
+- 改定稿：`references/revision-checklist.md`；资料包迁来的短篇补充（开篇类型、悬念/伏笔/铺垫、公平竞赛、反注水）见 `references/pack-supplements-short.md`
 - 需要回核出处或标明未核实项：`references/sources-and-further-reading.md`
 - 检查本技能是否该触发、出厂项是否齐：`references/trigger-and-test.md`
 - 查行业词、体裁分档词、叙事学词、修辞词，或问版权稿酬：`references/glossary-index.md`，只开其中一张词表，不通读

@@ -8,6 +8,8 @@
 
 2026-12-02 升级：接入老朱提供的行业词库（短篇相关词表 196 条，按需加载）与《小说自检清单》（五道门短篇版）；详见 [CHANGELOG.md](CHANGELOG.md)。
 
+2026-12-04 升级：据老朱提供的知乎小说素材包（2026-12-04 筛选）增补短篇写法，见 [references/pack-supplements-short.md](references/pack-supplements-short.md)；详见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 给谁用
 
 用本包写或改这些稿：
@@ -120,6 +122,7 @@
 | [references/compression-and-omission.md](references/compression-and-omission.md) | 知情的省略、空许诺、场景与梳理、对话经济 |
 | [references/character-and-point-of-view.md](references/character-and-point-of-view.md) | 人物功能、人称、叙述距离，以及省俭地画出特点 |
 | [references/revision-checklist.md](references/revision-checklist.md) | 可勾选的修订清单与常见病，含罗盘相关的开篇、跟随与余味 |
+| [references/pack-supplements-short.md](references/pack-supplements-short.md) | 资料包迁来的短篇补充：开篇类型、伏笔与公平竞赛、反注水（2026-12-04） |
 | [references/chinese-short-story-tradition.md](references/chinese-short-story-tradition.md) | 鲁迅及现当代评论中的中文短篇、微型小说要点 |
 | [references/writing-compass.md](references/writing-compass.md) | 《冰火小说写作罗盘》的短篇适配：第一眼、同路人、差额、张放与余味债、不裁决 |
 | [references/platform-hit-patterns.md](references/platform-hit-patterns.md) | 五篇用户提供的平台短篇样本：手法抽取、可迁移项，以及与 `story-short-write` 的分界 |
