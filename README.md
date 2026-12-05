@@ -10,6 +10,8 @@
 
 2026-12-04 升级：据老朱提供的知乎小说素材包（2026-12-04 筛选）增补短篇写法，见 [references/pack-supplements-short.md](references/pack-supplements-short.md)；详见 [CHANGELOG.md](CHANGELOG.md)。
 
+2026-12-05 升级至 1.4.0：据优化清单第一节，写入文学短篇用得上的写法（题目避空壳、对话先定目的、场景怎么接、篇末三避、篇内连贯五查；去腔按架构 → 推进 → 字句，只为好读）。14 第 9 条、本轮其余拍板项与 12-04 B 组未写入。详见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 给谁用
 
 用本包写或改这些稿：
@@ -95,11 +97,11 @@
 
 转折、破裂、发现、决定写成场景，让读者经历行动、对话和感官细节。只需知道的时间跨度、重复日常和路程，用梳理压缩或删去。每个主要场景可用六格自检：目标、冲突、灾难，以及随后的反应、困境、决定。多个场景之间记一笔读者与感知中心各自已经知道什么；文学短篇不把章末催更当作义务。
 
-作者应知道人物想要什么、怕什么、过去发生过什么。正文只给出足够感到那些压力的表面。对话只留改变关系、暴露压力或推进变化的句子。结尾停在变化之后足够近的地方：给出完成理解所需的最后一点，然后停下。不把题旨再讲一遍，也不替人物判对错。
+作者应知道人物想要什么、怕什么、过去发生过什么。正文只给出足够感到那些压力的表面。对话动笔前先定要办成哪一件（改关系、暴露压力、推进不可逆变化，或让声口立住），再只留必要的句子；不要求网文式施压爽点。场景切换要接得住，不把网文催更或双线平行剪辑当义务。结尾停在变化之后足够近的地方：给出完成理解所需的最后一点，然后停下。不把题旨再讲一遍，也不替人物判对错。篇末三避：不总结讲理；冲突高点之后不拖无关日常把力散掉；不写假悬念。
 
 ### 4. 用修订清单和写作罗盘改
 
-写完至少通读两遍，对照 [references/revision-checklist.md](references/revision-checklist.md)。优先砍开头的清嗓子和信息墙，砍结尾的讲道；删可有可无的字、句、段；合并或删除没有功能的人物；检查场景与梳理、对话、物件、视角，以及留白是不是想清楚之后的省略。
+写完至少通读两遍，对照 [references/revision-checklist.md](references/revision-checklist.md)。先冷读诊断，再决定最小改或重写。去腔按架构 → 推进 → 字句，只为好读；扫描命中不是劣稿证据；客观矛盾与口味分开。篇内连贯只做五查，不搬长篇落账闭环。优先砍开头的清嗓子和信息墙，砍结尾的讲道；删可有可无的字、句、段；合并或删除没有功能的人物；检查场景与梳理、对话、物件、视角，以及留白是不是想清楚之后的省略。发表前题目避开空壳与标题党口吻，不套网文简介分型。
 
 写作罗盘用来回看四件事：开篇是否立住一个正在承压的人（第一眼），人物有没有值得跟随的缺口（同路人），场景之间有没有未结算的差额（短篇按场景看，不按连载催更），余味是不是作者心里有数、正文不再还清的一笔债。它是方法，不是另一种体裁，也不代替上面的骨架。连载口径已改成短篇的场景级检查。见 [references/writing-compass.md](references/writing-compass.md)。
 
@@ -121,8 +123,8 @@
 | [references/structure-and-endings.md](references/structure-and-endings.md) | 单一效果、一个情境一次变化、中途起事；结尾类型里反转不是义务 |
 | [references/compression-and-omission.md](references/compression-and-omission.md) | 知情的省略、空许诺、场景与梳理、对话经济 |
 | [references/character-and-point-of-view.md](references/character-and-point-of-view.md) | 人物功能、人称、叙述距离，以及省俭地画出特点 |
-| [references/revision-checklist.md](references/revision-checklist.md) | 可勾选的修订清单与常见病，含罗盘相关的开篇、跟随与余味 |
-| [references/pack-supplements-short.md](references/pack-supplements-short.md) | 资料包迁来的短篇补充：开篇类型、伏笔与公平竞赛、反注水（2026-12-04） |
+| [references/revision-checklist.md](references/revision-checklist.md) | 可勾选的修订清单与常见病，含罗盘相关的开篇、跟随与余味；先诊断，去腔按架构 → 推进 → 字句，篇内连贯五查 |
+| [references/pack-supplements-short.md](references/pack-supplements-short.md) | 资料包迁来的短篇补充：开篇类型、伏笔与公平竞赛、反注水（2026-12-04）；场景怎么接（2026-12-05） |
 | [references/chinese-short-story-tradition.md](references/chinese-short-story-tradition.md) | 鲁迅及现当代评论中的中文短篇、微型小说要点 |
 | [references/writing-compass.md](references/writing-compass.md) | 《冰火小说写作罗盘》的短篇适配：第一眼、同路人、差额、张放与余味债、不裁决 |
 | [references/platform-hit-patterns.md](references/platform-hit-patterns.md) | 五篇用户提供的平台短篇样本：手法抽取、可迁移项，以及与 `story-short-write` 的分界 |
