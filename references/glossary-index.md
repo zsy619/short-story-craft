@@ -5,7 +5,7 @@
 
 | 词表 | 条目数 | 什么时候读 |
 |---|---|---|
-| references/glossary/short-forms.md | 68 | 体裁分档、短篇结构技法、盐言/番茄赛道词与语体参数（赛道词只作术语参照，写法走 story-short-write） |
+| references/glossary/short-forms.md | 68 | 体裁分档、短篇结构技法、盐言/番茄赛道词与语体参数（赛道词只作术语参照，写法走 story-short-write；未安装则按 SKILL 文首兜底） |
 | references/glossary/short-craft.md | 9 | 写或改文学短篇的落笔词：中途起事、知情的省略、对话经济、单一效果（合并了正文主笔分册的短篇落笔用法） |
 | references/glossary/narratology.md | 50 | 视角、聚焦、叙述距离、叙述时间、人物功能、悬念与反转，中英对照 |
 | references/glossary/rhetoric.md | 37 | 修辞、描写、动作词、五感词、对话标签、转场、高危词与慎用清单 |
@@ -18,5 +18,5 @@
 
 1. **词库来源编号 S##、KB 无法核实**：词库没有附来源对照表，也不同于团队资料包平台分册的 S1–S40 与 platform-matrix.md 的 [F1][Q1][J1][Y1][R1]；条目里写「词库S##」「词库KB」以示区分。
 2. **平台数字不当规则**：字数档、稿酬、分成、门槛等带数字的词条，词库口径只作线索；平台规则只认 novel-expert-team 的 references/platform-matrix.md 里带来源的条目，其余写「未核实」，社区口径写「社区说法」。版权与稿酬以刊物当期公开页和法律文本为准。
-3. **写网文短篇不走本包**：盐言、番茄、七猫、黑岩等仍用 story-short-write；术语表里的赛道词不改变这条分界。
+3. **写网文短篇不走本包**：盐言、番茄、七猫、黑岩等优先 story-short-write；未安装时盐言改 yanyan-story-craft，其他拒用本包硬写。术语表里的赛道词不改变这条分界。
 4. 立场：去 AI 腔是为了好读，不是为了躲检测。诊断按功能和效果，三层是架构 → 推进 → 字句；扫描或词表命中不是劣稿证据。
