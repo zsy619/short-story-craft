@@ -1,7 +1,7 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   updated: "2026-12-20"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
@@ -186,6 +186,12 @@ python3 scripts/short_story_qa.py 稿件.md
 python3 scripts/short_story_qa.py 稿件.md --dedup-dir /workspace/stories --terms "人名,城市,职业"
 # 导出平台干净粘贴版并做 0 Markdown 残留校验
 python3 scripts/short_story_qa.py 稿件.md --export-clean 稿件_干净粘贴版.txt --strip-section-numbers
+# 去 AI 味改前体检（50 分评分卡 + 声线锚点，只读）
+python3 scripts/short_story_qa.py 稿件.md --deai50-only
+# 改后复测：与改前稿比声线是否被磨平
+python3 scripts/short_story_qa.py 改后稿.md --voice-ref 改前稿.md --json
 ```
+
+- 去 AI 味按「先体检 → 锁声线 → 定向改弱项 → 复测」走，50 分评分卡与过关线（总分 ≥40 且每维 ≥7，最多 2 轮）见 `references/hook-twist-and-deai.md` 第五节。Word 导出仍只按 `references/word-export-format.md`（`STORY-WORD-20261201`），不受本节影响。
 
 - 与同族技能分工：文学短篇/微型小说/Word 固定导出归本包；番茄等强情绪短平快归 `story-short-write`；知乎盐言归 `yanyan-story-craft`；若需三层研究级去 AI 味改前报告与复测对比，可移交 `lieflat-less-ai-tone`（商业写作/客户交付须提醒授权）。详表见 `references/hook-twist-and-deai.md`。

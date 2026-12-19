@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.6.0 · 2026-12-20
+- 升级 `scripts/short_story_qa.py`：新增 50 分去 AI 味评分卡（词汇洁净度、句式节奏自然度、细节具象度、情绪克制、声线保真度，各 10 分；总分 <40 或任一维 <7 触发定向重写，最多 2 轮）、声线锚点、中文 AI 套话/翻译腔与公文、互联网黑话机检（只扫叙述）；新增 `--voice-ref`、`--deai50-only`；`--json` 输出新增 `deai50` 字段，既有参数与输出保持兼容。
+- `references/hook-twist-and-deai.md` 新增第五节：先体检后改写、声线锚点锁定、50 分评分卡与定向重写闭环。
+- 更新 `SKILL.md` 至 v1.6.0，补充体检与复测命令；`STORY-WORD-20261201`（`references/word-export-format.md`）未改动。
+
 ## 1.5.0 · 2026-12-20
 - 新增确定性纯 Python 3 质检脚本 `scripts/short_story_qa.py`：覆盖开篇前 300 字张力/信息墙检测、中文去 AI 味与破折号/裁决词/重复退化/句长节奏量化、分节结构与中段转折区校验、跨稿人名/地名/职业避重检索（0 命中核验）、以及平台干净粘贴版导出与 0 Markdown 残留校验。
 - 新增 `references/hook-twist-and-deai.md`：沉淀开篇前 300 字张力校验、双层反转与伏笔闭环、去 AI 味减法+加法（动作+物件落地），以及与 `story-short-write` / `yanyan-story-craft` / `lieflat-less-ai-tone` 的清晰分工矩阵。
@@ -45,7 +50,7 @@
 - 平台策划核对 S1–S40：T0153/T0154/T0186/T0187 补核验行或改释义，五条均未能整条核实。
 
 
-## 1.1.0 · 2026-12-02
+## 1.1.0 · 2025-12-02
 
 - 新增 references/glossary-index.md 与 references/glossary/（short-forms、short-craft、narratology、rhetoric、publishing 五张词表共 196 条，加 ol-sources.md、sources-wr.md 来源表）：词库中与文学短篇相关的行按需加载，与大纲节奏、正文主笔分册重叠的词条按定义合并，来源编号各自保留；词库 S##/KB 来源编号无法核实，平台数字标「未核实」，社区口径写「社区说法」。
 - 新增 references/self-check-short.md：老朱提供的《小说自检清单》五道门（第一眼 / 同路人 / 下一章 / 一口气 / 长记忆）短篇适配版，二值判定，写不出具体句子即不过，【找人测】交真人读者。
