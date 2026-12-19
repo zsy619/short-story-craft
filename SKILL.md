@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.4.4"
-  updated: "2026-12-05"
+  version: "1.5.0"
+  updated: "2026-12-20"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
 ---
@@ -168,8 +168,24 @@ description: >-
 - 检查本技能是否该触发、出厂项是否齐：`references/trigger-and-test.md`
 - 查行业词、体裁分档词、叙事学词、修辞词，或问版权稿酬：`references/glossary-index.md`，只开其中一张词表，不通读
 - 整篇体检（开头留不留人、是否有场景差额、一口气、余味、视角）：`references/self-check-short.md`，老朱提供的《小说自检清单》短篇版，二值判定，【找人测】项交真人读者
+- 开篇前 300 字张力、双层反转闭环、中文去 AI 味与跨包分工：`references/hook-twist-and-deai.md`
 - 导出 Word：`references/word-export-format.md`
 
 ## 7. 导出 Word
 
 用户要把当前短篇导出为 Word，或要求按固定格式输出时，按 `references/word-export-format.md` 做，不再逐项询问字体、字号、行距或页边距。只改排版：加封面，按场次或已有章题写成「第×章」且每章另起一页；不改写句子，不把排版样稿里的故事抄进成品。用户当场另指定排版时，以当次指定为准。
+
+## 8. 确定性脚本质检与跨包协作
+
+本包内置纯 Python 3 标准库质检脚本 `scripts/short_story_qa.py`（只读检测，不覆盖原稿；有力短句不为检测器牺牲）：
+
+```bash
+# 常规体检（开篇前300字张力 + 去AI味/破折号/裁决词/句长节奏 + 结构末段检测）
+python3 scripts/short_story_qa.py 稿件.md
+# 跨稿人名/地名/职业避重检索（确保 0 命中）
+python3 scripts/short_story_qa.py 稿件.md --dedup-dir /workspace/stories --terms "人名,城市,职业"
+# 导出平台干净粘贴版并做 0 Markdown 残留校验
+python3 scripts/short_story_qa.py 稿件.md --export-clean 稿件_干净粘贴版.txt --strip-section-numbers
+```
+
+- 与同族技能分工：文学短篇/微型小说/Word 固定导出归本包；番茄等强情绪短平快归 `story-short-write`；知乎盐言归 `yanyan-story-craft`；若需三层研究级去 AI 味改前报告与复测对比，可移交 `lieflat-less-ai-tone`（商业写作/客户交付须提醒授权）。详表见 `references/hook-twist-and-deai.md`。
