@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.5.0 · 2026-12-20
+- 新增确定性纯 Python 3 质检脚本 `scripts/short_story_qa.py`：覆盖开篇前 300 字张力/信息墙检测、中文去 AI 味与破折号/裁决词/重复退化/句长节奏量化、分节结构与中段转折区校验、跨稿人名/地名/职业避重检索（0 命中核验）、以及平台干净粘贴版导出与 0 Markdown 残留校验。
+- 新增 `references/hook-twist-and-deai.md`：沉淀开篇前 300 字张力校验、双层反转与伏笔闭环、去 AI 味减法+加法（动作+物件落地），以及与 `story-short-write` / `yanyan-story-craft` / `lieflat-less-ai-tone` 的清晰分工矩阵。
+- 更新 `SKILL.md`（v1.5.0），保持既有路由边界与 `STORY-WORD-20261201`（`references/word-export-format.md`）全局硬规则不变。
+
 ## 1.4.3
 - 结构选项（单一效果下可留一处旁支）；红线补内容边界（18-S1）。拍板+B。未改安装前仅 diff。
 
