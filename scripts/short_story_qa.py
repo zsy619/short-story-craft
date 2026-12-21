@@ -10,6 +10,7 @@
 6. 50 分去 AI 味评分卡（5 维 × 10 分；总分 <40 或任一维 <7 触发定向重写，最多 2 轮）+ 声线锚点与 --voice-ref 声线保真对比
 7. 中文 AI 套话/翻译腔与公文、互联网黑话机检（叙述部分）
 8. 双口径字数（非空白字符 / 纯汉字）与可选标题长度预检（默认上限 25，含标点与数字）
+9. 开篇「事情要从……说起」长倒叙信号与结尾高频总结套话：只提示，不作 blocking
 
 原则：检测器是毛刺探测器，不是裁判；有力短句不为检测器牺牲。
 
@@ -73,6 +74,17 @@ JUDGMENT_PATTERNS = [
 
 ENDING_PREACH_RE = re.compile(
     r"(?:这一刻[，,]?我终于明白|原来[，,]?人生就是|这让我懂得了|从那以后我学会了|这就是所谓的|或许这就是)"
+)
+
+# 开篇长倒叙信号：只提示，不作 blocking
+FLASHBACK_OPENING_RE = re.compile(
+    r"(?:事情|故事|这事)要从[^。！？\n]{0,16}说起|"
+    r"要从(?:[一二三四五六七八九十两0-9０-９]+(?:个)?(?:年|月|天|日)|很久|那时)前说起"
+)
+
+# 结尾高频抽象总结套话：只提示，不作 blocking
+ENDING_SELF_SLOGAN_RE = re.compile(
+    r"永远只属于我自己|只为自己而?活|从此只为自己|我只属于我自己"
 )
 
 ACTION_SIGNALS = re.compile(
@@ -168,6 +180,19 @@ def check_opening(body: str) -> dict[str, Any]:
         warnings.append("前300字未同时具备「具体冲突/数字」与「动作或对话」，建议把账目、节点或错位写进现场")
     if paras and len(short_paras) / max(len(paras), 1) >= 0.7 and len(paras) >= 6:
         hints.append("前300字段落偏短，移动端短段节奏仅提示，不作 blocking；请人工看是否碎段藏住了空人物")
+    flashback_chars = []
+    flashback_han = 0
+    for ch in body:
+        flashback_chars.append(ch)
+        if HAN_RE.match(ch):
+            flashback_han += 1
+            if flashback_han >= 600:
+                break
+    flashback_hits = FLASHBACK_OPENING_RE.findall("".join(flashback_chars))
+    if flashback_hits:
+        hints.append(
+            "开篇出现「事情要从……说起」式长倒叙信号，请人工核对是否卸掉了前300字张力；此项只提示，不作 blocking"
+        )
     return {
         "checked_han": han_seen,
         "paragraph_count": len(paras),
@@ -178,6 +203,7 @@ def check_opening(body: str) -> dict[str, Any]:
         "has_action_or_dialogue": has_action_or_dialogue,
         "short_paragraph_count": len(short_paras),
         "long_info_wall_paras": len(long_paras),
+        "flashback_signal_hits": flashback_hits,
         "warnings": warnings,
         "hints": hints,
     }
@@ -285,14 +311,18 @@ def check_structure(
                 paywall_candidates.append({"index": idx, "title": title, "cum_pct": pct})
 
     ending_preach = []
+    ending_slogan_hits = []
     if sections:
         last_body = sections[-1][1]
         tail_paras = [p.strip() for p in last_body.splitlines() if p.strip()][-3:]
         tail_text = "\n".join(tail_paras)
         for m in ENDING_PREACH_RE.finditer(tail_text):
             ending_preach.append(m.group(0))
+        for m in ENDING_SELF_SLOGAN_RE.finditer(tail_text):
+            ending_slogan_hits.append(m.group(0))
 
     warnings = []
+    hints = []
     if paywall_min is not None and paywall_max is not None and len(sections) > 1:
         if not paywall_candidates:
             warnings.append(
@@ -300,6 +330,10 @@ def check_structure(
             )
     if ending_preach:
         warnings.append(f"末段命中说教/总结腔：{ending_preach}（建议删去题旨解说，停在余味处）")
+    if ending_slogan_hits:
+        hints.append(
+            f"末段命中抽象总结套话：{ending_slogan_hits}（建议停在具体动作、有态度的短台词或可站队的处境；此项只提示，不作 blocking）"
+        )
 
     return {
         "section_count": len(sections),
@@ -307,7 +341,9 @@ def check_structure(
         "sections": sec_rows,
         "paywall_candidates": paywall_candidates,
         "ending_preach_hits": ending_preach,
+        "ending_slogan_hits": ending_slogan_hits,
         "warnings": warnings,
+        "hints": hints,
     }
 
 
@@ -807,6 +843,8 @@ def main() -> int:
             print(f"  [裁决词] {h['rule']}: {h['count']} 次 {h['samples']}")
         for w in dr["warnings"] + st["warnings"]:
             print(f"  [预警] {w}")
+        for h in st.get("hints", []):
+            print(f"  [结尾提示] {h}")
         if st["paywall_candidates"]:
             print("中段/付费卡点候选：", ", ".join(f"第{c['index']}节({c['title']} {c['cum_pct']}%)" for c in st["paywall_candidates"]))
         if "dedup" in report:
