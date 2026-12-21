@@ -1,7 +1,7 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   updated: "2026-12-21"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
@@ -80,7 +80,7 @@ description: >-
 
 ### 3.1 从靠近变化的地方开始
 
-尽量中途起事：从已经承压的此刻进入，不要从家世、天气或设定说明写起。先立一个具体的人，写他的处境，不写离他尚远的身份简介。必要前史用极短的回顾、一句对话、一个物件带出。
+尽量中途起事：从已经承压的此刻进入，不要从家世、天气或设定说明写起。先立一个具体的人，写他的处境，不写离他尚远的身份简介。必要前史用极短的回顾、一句对话、一个物件带出。前 300 字须亮出本篇核心冲突；不要用寿宴、封爵或纯氛围描写拖到 500–600 字后才兑现标题承诺，也不要在短导语后接「事情要从……说起」式长倒叙。细则见 `references/hook-twist-and-deai.md`。
 
 开头三段若是「时间地点 + 世界规则 + 身份说明」的信息墙，视为否决，推倒重写。可选用的进入方式（怎么办 / 为什么 / 进行式 / 短楔子）见 `references/pack-supplements-short.md`。初稿若有「清嗓子」的前两页，修订时优先砍掉。可用承诺卡回检开头是否已经立住。
 
@@ -108,7 +108,7 @@ description: >-
 
 ### 3.5 结尾停在变化之后足够近的地方
 
-给出读者完成理解所需的最后一点，然后停下。不要把题旨再讲一遍，不要另开一个道德法庭，也不要仅仅为了震动而外加一个与前文无关的反转。若效果已经完成，最后一段解释往往是应删的不信任。篇末三避与此对齐：不总结讲理；冲突高点之后不拖无关日常把力散掉；不写假悬念（响一声却接着写无关琐事，或哪一篇都能套上的空钩）。不把网文催更当义务。
+给出读者完成理解所需的最后一点，然后停下。不要把题旨再讲一遍，不要另开一个道德法庭，也不要仅仅为了震动而外加一个与前文无关的反转。若效果已经完成，最后一段解释往往是应删的不信任。篇末三避与此对齐：不总结讲理；冲突高点之后不拖无关日常把力散掉；不写假悬念（响一声却接着写无关琐事，或哪一篇都能套上的空钩）。同批短篇不要反复用「永远只属于我自己」「只为自己活」一类抽象总结句收尾；优先停在具体动作、有态度的一句短台词，或仍能让人站队的处境。不把网文催更当义务。
 
 欠答案、欠说法、欠释放这三类债，小的快还，大的慢还；账大致能平，但不必全平。结尾留下一笔作者心里有数、正文不再还清的债，就是余味。
 
@@ -151,7 +151,12 @@ description: >-
   - [ ] 正文文件已齐
   - [ ] 作者联系信息已齐（按该刊要求）
   - [ ] 已按目标刊物当期公开页核对格式，并注明查阅日期
-- 文学期刊的内容要求与 AI 使用声明：只引用目标刊物当期公开页，本技能未核实任何刊物的 AI 政策。转投盐言、番茄、七猫、晋江、阅文时，AI 参与范围按 novel-expert-team 的 platform-matrix 第三节（A/B/C 档，多平台取最严；盐言的 AI 规则未核实），平台规则不在本技能内。去 AI 腔是为了好读，不是为了躲检测。
+- **番茄封面书名+笔名硬规范**（仅转投番茄短故事时勾选；文学期刊封面与 Word 导出封面不在此列）：
+  - [ ] 封面清晰包含与后台一致的**书名与作者笔名**；未向番茄交付无字纯图
+  - [ ] 生成封面后已缩至列表缩略图尺寸，书名仍可读
+  - [ ] 已签约作品若原封面无字，已按需补换带字封面
+  - [ ] 提交确认弹窗里封面已绑定
+- 文学期刊的内容要求与 AI 使用声明：只引用目标刊物当期公开页，本技能未核实任何刊物的 AI 政策。转投盐言、番茄、七猫、晋江、阅文时，AI 参与范围按 novel-expert-team 的 platform-matrix 第三节（A/B/C 档，多平台取最严；盐言的 AI 规则未核实）。番茄封面、试读卡点、发稿节奏与数据诊断前置核查见 `references/platform-hit-patterns.md`。去 AI 腔是为了好读，不是为了躲检测。
 
 ## 6. 参考加载顺序
 
@@ -161,14 +166,14 @@ description: >-
 - 写的时候遇压缩、对话、留白问题：`references/compression-and-omission.md`
 - 遇人物、人称、距离问题：`references/character-and-point-of-view.md`
 - 写中文文学短篇或微型小说：加读 `references/chinese-short-story-tradition.md`
-- 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`
+- 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`。转投番茄时加读该页的封面书名+笔名硬规范、冷启动与数据诊断前置核查、发稿节奏与发布复盘台账
 - 钉骨架或处理残缺/越界请求：对照 `references/examples.md`
 - 改定稿：`references/revision-checklist.md`（先诊断；去腔按架构 → 推进 → 字句；篇内连贯五查）；资料包迁来的短篇补充（开篇类型、悬念/伏笔/铺垫、公平竞赛、反注水、场景怎么接）见 `references/pack-supplements-short.md`
 - 需要回核出处或标明未核实项：`references/sources-and-further-reading.md`
 - 检查本技能是否该触发、出厂项是否齐：`references/trigger-and-test.md`
 - 查行业词、体裁分档词、叙事学词、修辞词，或问版权稿酬：`references/glossary-index.md`，只开其中一张词表，不通读
 - 整篇体检（开头留不留人、是否有场景差额、一口气、余味、视角）：`references/self-check-short.md`，老朱提供的《小说自检清单》短篇版，二值判定，【找人测】项交真人读者
-- 开篇前 300 字张力、双层反转闭环、中文去 AI 味与跨包分工：`references/hook-twist-and-deai.md`
+- 开篇前 300 字张力、反慢热与反长倒叙、结尾去鸡汤、双层反转闭环、中文去 AI 味与跨包分工：`references/hook-twist-and-deai.md`
 - 导出 Word：`references/word-export-format.md`
 
 ## 7. 导出 Word
@@ -180,7 +185,7 @@ description: >-
 本包内置纯 Python 3 标准库质检脚本 `scripts/short_story_qa.py`（只读检测，不覆盖原稿；有力短句不为检测器牺牲）：
 
 ```bash
-# 常规体检（开篇前300字张力 + 去AI味/破折号/裁决词/句长节奏 + 结构末段检测）
+# 常规体检（开篇前300字张力 + 去AI味/破折号/裁决词/句长节奏 + 结构末段检测；长倒叙与结尾套话只提示）
 python3 scripts/short_story_qa.py 稿件.md
 # 跨稿人名/地名/职业避重检索（确保 0 命中）
 python3 scripts/short_story_qa.py 稿件.md --dedup-dir /workspace/stories --terms "人名,城市,职业"
@@ -194,6 +199,6 @@ python3 scripts/short_story_qa.py 改后稿.md --voice-ref 改前稿.md --json
 python3 scripts/short_story_qa.py 稿件.md --title "短故事名称"
 ```
 
-- 去 AI 味按「先体检 → 锁声线 → 定向改弱项 → 复测」走，50 分评分卡与过关线（总分 ≥40 且每维 ≥7，最多 2 轮）见 `references/hook-twist-and-deai.md` 第五节。Word 导出仍只按 `references/word-export-format.md`（`STORY-WORD-20261201`），不受本节影响。
+- 去 AI 味按「先体检 → 锁声线 → 定向改弱项 → 复测」走，50 分评分卡与过关线（总分 ≥40 且每维 ≥7，最多 2 轮）见 `references/hook-twist-and-deai.md` 第五节。开篇「事情要从……说起」长倒叙信号、结尾「永远只属于我自己 / 只为自己活」一类套话，脚本只给非阻塞建议，不改退出码。Word 导出仍只按 `references/word-export-format.md`（`STORY-WORD-20261201`），不受本节影响。
 
 - 与同族技能分工：文学短篇/微型小说/Word 固定导出归本包；番茄等强情绪短平快归 `story-short-write`；知乎盐言归 `yanyan-story-craft`；若需三层研究级去 AI 味改前报告与复测对比，可移交 `lieflat-less-ai-tone`（商业写作/客户交付须提醒授权）。详表见 `references/hook-twist-and-deai.md`。

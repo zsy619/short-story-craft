@@ -73,6 +73,31 @@ class OpeningHintTests(unittest.TestCase):
         self.assertTrue(result["hints"])
         self.assertIn("不作 blocking", result["hints"][0])
 
+    def test_opening_flashback_is_hint_not_blocking(self) -> None:
+        result = qa.check_opening("他把辞呈拍在桌上。事情要从三个月前说起。奖金扣了三千八。")
+        self.assertTrue(result["flashback_signal_hits"])
+        self.assertTrue(any("长倒叙" in h and "不作 blocking" in h for h in result["hints"]))
+
+    def test_opening_without_flashback_has_no_flashback_hint(self) -> None:
+        result = qa.check_opening("他把验收单拍在桌上。奖金扣了三千八。「末位名单在这儿。」")
+        self.assertFalse(result["flashback_signal_hits"])
+        self.assertFalse(any("长倒叙" in h for h in result["hints"]))
+
+
+class EndingHintTests(unittest.TestCase):
+    def test_ending_slogan_is_hint_not_blocking_field(self) -> None:
+        sections = [("尾", "她把工牌放回抽屉。\n\n从此以后，我永远只属于我自己。")]
+        result = qa.check_structure(sections, None, None)
+        self.assertTrue(result["ending_slogan_hits"])
+        self.assertTrue(result["hints"])
+        self.assertIn("不作 blocking", result["hints"][0])
+
+    def test_plain_ending_has_no_slogan_hint(self) -> None:
+        sections = [("尾", "第二天交接截止。")]
+        result = qa.check_structure(sections, None, None)
+        self.assertFalse(result["ending_slogan_hits"])
+        self.assertFalse(result["hints"])
+
 
 class CliCompatTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -150,6 +175,19 @@ class CliCompatTests(unittest.TestCase):
     def test_missing_file_still_returns_2(self) -> None:
         proc = run_cli([str(self.dir / "missing.md")])
         self.assertEqual(proc.returncode, 2)
+
+    def test_flashback_and_slogan_hints_keep_exit_zero(self) -> None:
+        story = self.dir / "hint.md"
+        story.write_text(
+            "# 试稿\n\n他把辞呈拍在桌上。事情要从三个月前说起。奖金扣了三千八。\n\n"
+            "她把工牌放回抽屉。\n\n从此以后，我永远只属于我自己。\n",
+            encoding="utf8",
+        )
+        proc = run_cli([str(story)])
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("长倒叙", proc.stdout)
+        self.assertIn("永远只属于我自己", proc.stdout)
+        self.assertIn("不作 blocking", proc.stdout)
 
 
 if __name__ == "__main__":
