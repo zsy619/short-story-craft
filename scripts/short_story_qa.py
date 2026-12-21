@@ -9,6 +9,7 @@
 5. 平台干净粘贴版导出与校验（剥离 Markdown 标记、统一换行、0 残留校验）
 6. 50 分去 AI 味评分卡（5 维 × 10 分；总分 <40 或任一维 <7 触发定向重写，最多 2 轮）+ 声线锚点与 --voice-ref 声线保真对比
 7. 中文 AI 套话/翻译腔与公文、互联网黑话机检（叙述部分）
+8. 双口径字数（非空白字符 / 纯汉字）与可选标题长度预检（默认上限 25，含标点与数字）
 
 原则：检测器是毛刺探测器，不是裁判；有力短句不为检测器牺牲。
 
@@ -19,6 +20,7 @@
   python3 scripts/short_story_qa.py 稿件.md --deai50-only            # 改前体检
   python3 scripts/short_story_qa.py 改后.md --voice-ref 改前.md --json  # 改后复测声线
   python3 scripts/short_story_qa.py 稿件.md --export-clean 稿件_干净粘贴版.txt --strip-section-numbers
+  python3 scripts/short_story_qa.py 稿件.md --title "短故事名称" --max-title-len 25
 """
 from __future__ import annotations
 
@@ -86,6 +88,37 @@ def count_han(text: str) -> int:
     return len(HAN_RE.findall(text))
 
 
+def count_non_whitespace(text: str) -> int:
+    """平台编辑器常见口径：去掉空白后的字符数（汉字、标点、数字、字母均计 1）。"""
+    return sum(1 for ch in text if not ch.isspace())
+
+
+def title_char_len(title: str) -> int:
+    """标题长度：含标点与数字，每个字符计 1；只去掉首尾空白。"""
+    return len(title.strip())
+
+
+def check_title(title: str, max_len: int = 25) -> dict[str, Any]:
+    cleaned = title.strip()
+    length = title_char_len(cleaned)
+    over = length > max_len
+    return {
+        "title": cleaned,
+        "length": length,
+        "max_len": max_len,
+        "ok": not over,
+        "over_by": max(0, length - max_len),
+        "rule": f"标题须在 {max_len} 字以内（含标点与数字）",
+        "editor_hint": "请输入25字以内的短故事名称" if max_len == 25 else None,
+    }
+
+
+NUMBER_OR_CONFLICT_RE = re.compile(
+    r"[0-9０-９]+|[一二三四五六七八九十百千万两]+(?:块|元|万|千|百|天|日|号|点|分|小时|个月)|"
+    r"扣|罚|裁|辞|降|欠|倒挂|末位|加班|奖金|绩效|报价|交接|验收"
+)
+
+
 def split_sections(text: str) -> list[tuple[str, str]]:
     clean = strip_markdown_comments(text)
     sections: list[tuple[str, str]] = []
@@ -121,18 +154,32 @@ def check_opening(body: str) -> dict[str, Any]:
     quote_han = sum(count_han(q) for q in quotes)
     action_hits = len(ACTION_SIGNALS.findall(head))
     long_paras = [p for p in paras if count_han(p) >= 140]
+    short_paras = [p for p in paras if 0 < count_han(p) <= 15]
+    conflict_or_number_hits = len(NUMBER_OR_CONFLICT_RE.findall(head))
+    has_action_or_dialogue = action_hits >= 1 or quote_han >= 1
+    has_conflict_or_number = conflict_or_number_hits >= 1
     warnings = []
+    hints = []
     if len(long_paras) >= 1 and quote_han == 0 and action_hits < 4:
         warnings.append("前300字存在长说明段且缺少动作/对白，疑似「信息墙/清嗓子开局」")
     if action_hits < 3 and quote_han < 10:
         warnings.append("前300字动作与对话信号偏弱，建议前移核心冲突或承压动作")
+    if not (has_conflict_or_number and has_action_or_dialogue):
+        warnings.append("前300字未同时具备「具体冲突/数字」与「动作或对话」，建议把账目、节点或错位写进现场")
+    if paras and len(short_paras) / max(len(paras), 1) >= 0.7 and len(paras) >= 6:
+        hints.append("前300字段落偏短，移动端短段节奏仅提示，不作 blocking；请人工看是否碎段藏住了空人物")
     return {
         "checked_han": han_seen,
         "paragraph_count": len(paras),
         "dialogue_han": quote_han,
         "action_signal_hits": action_hits,
+        "conflict_or_number_hits": conflict_or_number_hits,
+        "has_conflict_or_number": has_conflict_or_number,
+        "has_action_or_dialogue": has_action_or_dialogue,
+        "short_paragraph_count": len(short_paras),
         "long_info_wall_paras": len(long_paras),
         "warnings": warnings,
+        "hints": hints,
     }
 
 
@@ -644,6 +691,8 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="以 JSON 格式输出完整报告")
     ap.add_argument("--voice-ref", default=None, help="可选：改前稿或作者样本，用于声线锚点对比（声线保真度）")
     ap.add_argument("--deai50-only", action="store_true", help="只输出 50 分去 AI 味评分卡（体检报告）")
+    ap.add_argument("--title", default=None, help="可选：待检标题；检查是否超过 --max-title-len")
+    ap.add_argument("--max-title-len", type=int, default=25, help="标题字符上限（含标点与数字），默认 25")
     args = ap.parse_args()
 
     src = Path(args.file)
@@ -654,6 +703,15 @@ def main() -> int:
     text = src.read_text(encoding="utf8")
     sections = split_sections(text)
     full_body = "\n".join(b for _, b in sections)
+    counts = {
+        "non_whitespace": count_non_whitespace(strip_markdown_comments(text)),
+        "han": count_han(strip_markdown_comments(text)),
+        "body_han": count_han(full_body),
+        "note": "非空白字符数为平台编辑器常见口径；纯汉字数仅计汉字。两套数字须并列标注，不可互相替代。",
+    }
+    title_check = None
+    if args.title is not None:
+        title_check = check_title(args.title, max_len=args.max_title_len)
     voice_ref = None
     if args.voice_ref:
         vrf = Path(args.voice_ref)
@@ -665,11 +723,14 @@ def main() -> int:
 
     report: dict[str, Any] = {
         "file": str(src),
+        "counts": counts,
         "opening": check_opening(full_body),
         "deai_rhythm": check_deai_and_rhythm(text),
         "structure": check_structure(sections, args.paywall_min, args.paywall_max),
         "deai50": deai50,
     }
+    if title_check is not None:
+        report["title_check"] = title_check
     if voice_ref is not None:
         report["voice_ref_anchors"] = {k: v for k, v in voice_ref.items() if not k.startswith("_")}
 
@@ -702,6 +763,15 @@ def main() -> int:
 
     if args.deai50_only and not args.json:
         print(f"=== 去 AI 味改前体检：{src.name} ===")
+        print(
+            f"非空白字符数（平台编辑器口径）：{counts['non_whitespace']} | "
+            f"纯汉字数：{counts['han']}"
+        )
+        if title_check is not None:
+            flag = "通过" if title_check["ok"] else "超限"
+            print(
+                f"标题长度：{title_check['length']}/{title_check['max_len']}（含标点与数字）[{flag}]"
+            )
         print_deai50(deai50)
     elif args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -710,10 +780,24 @@ def main() -> int:
         op = report["opening"]
         st = report["structure"]
         print(f"=== 短篇质检报告：{src.name} ===")
+        print(
+            f"非空白字符数（平台编辑器口径）：{counts['non_whitespace']} | "
+            f"纯汉字数：{counts['han']}"
+        )
         print(f"总汉字：{dr['total_han']} | 小节数：{st['section_count']} | 句数：{dr['sentence_count']}（均长 {dr['avg_sentence_han']} / 标准差 {dr['std_sentence_han']} / 碎句比 {dr['short_sentence_ratio']}）")
+        if title_check is not None:
+            flag = "通过" if title_check["ok"] else "超限"
+            print(
+                f"标题长度：{title_check['length']}/{title_check['max_len']}（含标点与数字）[{flag}]"
+                + (f" 超 {title_check['over_by']} 字" if not title_check["ok"] else "")
+            )
+            if not title_check["ok"] and title_check.get("editor_hint"):
+                print(f"  [标题拦截] 编辑器可能提示「{title_check['editor_hint']}」")
         print(f"开篇前300字：实测 {op['checked_han']} 字 | 对话 {op['dialogue_han']} 字 | 动作信号 {op['action_signal_hits']} 次 | 警告 {len(op['warnings'])}")
         for w in op["warnings"]:
             print(f"  [开篇预警] {w}")
+        for h in op.get("hints", []):
+            print(f"  [开篇提示] {h}")
         print(f"去AI味体检：阻塞 {dr['blocking_count']} | 建议 {dr['suggest_count']} | 破折号 {dr['dash_count']}（{dr['dash_per_1k_han']}/千字） | 裁决词 {sum(h['count'] for h in dr['judgment_hits'])}")
         for h in dr["blocking_hits"]:
             print(f"  [阻塞] {h['rule']}: {h['count']} 次 {h['samples']}")
@@ -736,6 +820,8 @@ def main() -> int:
             print(f"干净粘贴版：{ec['output_file']}（{ec['han_count']} 汉字，残留 {len(ec['residual_issues'])} 处）")
         if "clean_check_issues" in report:
             print(f"原稿 Markdown 残留检查：{len(report['clean_check_issues'])} 类")
+    if title_check is not None and not title_check["ok"]:
+        return 1
     return 0
 
 

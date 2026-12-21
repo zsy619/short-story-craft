@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.6.0"
-  updated: "2026-12-20"
+  version: "1.7.0"
+  updated: "2026-12-21"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
 ---
@@ -190,6 +190,8 @@ python3 scripts/short_story_qa.py 稿件.md --export-clean 稿件_干净粘贴�
 python3 scripts/short_story_qa.py 稿件.md --deai50-only
 # 改后复测：与改前稿比声线是否被磨平
 python3 scripts/short_story_qa.py 改后稿.md --voice-ref 改前稿.md --json
+# 转投番茄短故事时：标题 25 字预检（含标点与数字）；常规输出同时给出非空白字符数与纯汉字数
+python3 scripts/short_story_qa.py 稿件.md --title "短故事名称"
 ```
 
 - 去 AI 味按「先体检 → 锁声线 → 定向改弱项 → 复测」走，50 分评分卡与过关线（总分 ≥40 且每维 ≥7，最多 2 轮）见 `references/hook-twist-and-deai.md` 第五节。Word 导出仍只按 `references/word-export-format.md`（`STORY-WORD-20261201`），不受本节影响。
