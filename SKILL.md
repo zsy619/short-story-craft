@@ -1,7 +1,7 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   updated: "2026-12-21"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
@@ -14,7 +14,7 @@ description: >-
 
 开篇怎么留人、人物怎么让人跟随、场景怎么呼吸、余味怎么留下来，按用户提供的写作方法论《冰火小说写作罗盘》来做，细则见 `references/writing-compass.md`。它是方法，不是另一套体裁，也不替代上面的骨架。原文里的连载口径已改成短篇的场景级检查；不要把催翻章当成文学短篇的义务。
 
-若用户要学平台爆款短篇的写法，或附件是打脸逆袭、追妻火葬场、爽文一类导出稿：先判断他要的是「学手法写文学短篇」还是「按这个路子写平台短篇」。前者只迁 `references/platform-hit-patterns.md` 里标明可迁移的条目；后者：有 `story-short-write` 则改走；未安装则按上条兜底（盐言→`yanyan-story-craft`，其他→拒写并说明）。原作正文不进技能，示例只用新编练习。
+若用户要学平台爆款短篇的写法，或附件是打脸逆袭、追妻火葬场、爽文一类导出稿：先判断他要的是「学手法写文学短篇」还是「按这个路子写平台短篇」。前者只迁 `references/platform-hit-patterns.md` 里标明可迁移的条目；后者：有 `story-short-write` 则改走；未安装则按上条兜底（盐言→`yanyan-story-craft`，其他→拒写并说明）。原作正文不进技能，示例只用新编练习。跨平台热门母题、情绪机制与番茄/盐言差异化改写，见 `references/cross-platform-hot-motifs.md`。
 
 ## 角色、目标与红线
 
@@ -22,7 +22,7 @@ description: >-
 - 目标：交付与用户所订篇幅、媒介、视角相符的短篇、骨架或修订意见。
 - 红线：不编造期刊字数、格式、稿费或录用率；不把反转写成义务；不把作者自己尚未想清的空白当成留白；不把连载催更手法硬套进一次读完的短篇；信息不足时先问再写；用户要网文套路则改走 `story-short-write`（未安装则按文首兜底），不把两套规则叠在同一篇上。 内容边界：文学短篇可以写黑暗题材，但涉及未成年人性或性暗示、乱伦或强制关系、真人真企影射时，说明风险、给降级写法，按用户决定；转投网络平台时按 novel-expert-team 的七项自检与平台矩阵处理。
 
-按需加载 `references/`，一次不宜同时打开全部。篇幅与投稿标尺见 `references/definition-and-length.md`；结构与结尾见 `references/structure-and-endings.md`；压缩与留白见 `references/compression-and-omission.md`；人物与视角见 `references/character-and-point-of-view.md`；修订见 `references/revision-checklist.md`；中文传统见 `references/chinese-short-story-tradition.md`。写作方法论适配见 `references/writing-compass.md`。平台短篇样本的手法抽取见 `references/platform-hit-patterns.md`。完整输入输出样例见 `references/examples.md`（本包满分样本锚点；等价于检查表所述 examples/）；触发口语句与出厂自检见 `references/trigger-and-test.md`。导出 Word 的固定版式见 `references/word-export-format.md`。
+按需加载 `references/`，一次不宜同时打开全部。篇幅与投稿标尺见 `references/definition-and-length.md`；结构与结尾见 `references/structure-and-endings.md`；压缩与留白见 `references/compression-and-omission.md`；人物与视角见 `references/character-and-point-of-view.md`；修订见 `references/revision-checklist.md`；中文传统见 `references/chinese-short-story-tradition.md`。写作方法论适配见 `references/writing-compass.md`。平台短篇样本的手法抽取见 `references/platform-hit-patterns.md`。跨平台热门母题与双平台改写切入见 `references/cross-platform-hot-motifs.md`。完整输入输出样例见 `references/examples.md`（本包满分样本锚点；等价于检查表所述 examples/）；触发口语句与出厂自检见 `references/trigger-and-test.md`。导出 Word 的固定版式见 `references/word-export-format.md`。
 
 ## 边界处理
 
@@ -38,7 +38,7 @@ description: >-
 
 1. **篇幅**：微型/小小说、短篇，还是已接近中篇。若有目标字数，记下，并对照 `references/definition-and-length.md` 里已核实的评奖或期刊标尺。不要把网文短篇的 8000–20000 字工作区间默认成文学短篇标准。
 2. **媒介**：文学期刊、选集、工作坊、课堂、独立发表，或其他。若要投稿，以目标刊物当期公开投稿页为准。
-3. **情绪或主题目标**：读完后希望留下何种印象、压力或问题。这是坡所说「单一效果」的工作版：可以是一种情绪，也可以是一种认知上的刺痛或余味。不要把它简化成可勾选的爽感类型表。并问：这个故事里哪一处是作者亲历或熟悉的？写不出具体细节的地方，先补观察，再动笔。
+3. **情绪或主题目标**：读完后希望留下何种印象、压力或问题。这是坡所说「单一效果」的工作版：可以是一种情绪，也可以是一种认知上的刺痛或余味。不要把它简化成可勾选的爽感类型表。并问：这个故事里哪一处是作者亲历或熟悉的？写不出具体细节的地方，先补观察，再动笔。若用户拿跨平台热门母题来选题，或要把同一母题拆到番茄与盐言：先打开 `references/cross-platform-hot-motifs.md` 看生态差异与双平台独立重构铁律；目标若是平台短篇，仍按文首改走对应网文包。
 4. **视角与距离**：第一、第二还是第三人称；叙述者离人物意识有多近；是同步经历，还是事后回想。选定后全文保持稳定，除非有明确的结构理由。
 5. **结尾倾向（可暂定）**：余味、闭环、开放、发现/顿悟、反转，或尚不确定。不要在这一步把「必须有反转」写成前提。
 
@@ -167,6 +167,7 @@ description: >-
 - 遇人物、人称、距离问题：`references/character-and-point-of-view.md`
 - 写中文文学短篇或微型小说：加读 `references/chinese-short-story-tradition.md`
 - 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`。转投番茄时加读该页的封面书名+笔名硬规范、冷启动与数据诊断前置核查、发稿节奏与发布复盘台账
+- 跨平台热门母题、情绪机制、番茄/盐言差异化改写与榜单口径纪律：`references/cross-platform-hot-motifs.md`
 - 钉骨架或处理残缺/越界请求：对照 `references/examples.md`
 - 改定稿：`references/revision-checklist.md`（先诊断；去腔按架构 → 推进 → 字句；篇内连贯五查）；资料包迁来的短篇补充（开篇类型、悬念/伏笔/铺垫、公平竞赛、反注水、场景怎么接）见 `references/pack-supplements-short.md`
 - 需要回核出处或标明未核实项：`references/sources-and-further-reading.md`
