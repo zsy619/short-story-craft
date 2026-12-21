@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.7.0 · 2026-12-21
+- 据 2026-12-20/21 三篇番茄职场短故事创作与发布实战复盘，修订可迁移手法与平台避坑；文学短篇主流程、反转非义务、与 `story-short-write` / `yanyan-story-craft` 的跨包边界不变。
+- `references/platform-hit-patterns.md` 新增「番茄短故事职场专题与平台发布实战复盘（2026-12-21）」：三类职场世情冲突模型（末位淘汰/扣奖金离职反杀、薪资倒挂跳槽拒高薪返聘、合规留痕整顿奇葩罚款与无偿加班）只迁「行业账目 / 交付节点 / 留痕凭证替代空喊口号」；并记录标题 25 字硬上限、非空白字符与纯汉字双口径、试读卡点 40%–42% 及卡点末句核验、「使用AI」与发布协议不持久化、封面 600×800 RGB JPEG、单日发布上限 5 篇。
+- `references/hook-twist-and-deai.md` 补充同批/跨稿姓氏与近音名防撞、前 300 字「具体冲突/数字 + 动作或对话」、移动端短段节奏只提示不作 blocking。
+- `scripts/short_story_qa.py` 输出同时展示非空白字符数（平台编辑器口径）与纯汉字数；新增可选 `--title`、`--max-title-len`（默认 25）；既有 CLI 参数保持兼容。新增 `scripts/test_short_story_qa.py` 自测。
+- 更新 `SKILL.md` 至 v1.7.0（仅改 `metadata.version` / `metadata.updated`，其余 frontmatter 键保留），并在第 8 节补标题预检命令；`STORY-WORD-20261201`（`references/word-export-format.md`）未改动。
+
 ## 1.6.0 · 2026-12-20
 - 升级 `scripts/short_story_qa.py`：新增 50 分去 AI 味评分卡（词汇洁净度、句式节奏自然度、细节具象度、情绪克制、声线保真度，各 10 分；总分 <40 或任一维 <7 触发定向重写，最多 2 轮）、声线锚点、中文 AI 套话/翻译腔与公文、互联网黑话机检（只扫叙述）；新增 `--voice-ref`、`--deai50-only`；`--json` 输出新增 `deai50` 字段，既有参数与输出保持兼容。
 - `references/hook-twist-and-deai.md` 新增第五节：先体检后改写、声线锚点锁定、50 分评分卡与定向重写闭环。
