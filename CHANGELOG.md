@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.9.0 · 2026-12-21
+- 据 2026-12-21 北京时间公开榜单调研（知乎盐选官方热度/热搜/口碑榜、网文大数据知乎短篇榜、豆瓣阅读中篇榜、起点短篇畅销榜），新增 `references/cross-platform-hot-motifs.md`：跨平台短篇生态差异、Top 10 高热母题库（情绪机制、失手点、番茄世情版与盐言高情绪版切入）、双平台同母题独立重构铁律，以及榜单数据口径纪律。只收方法论与母题规律，不收录原榜作品正文，不把未公开阅读量的指标写成阅读量。
+- `SKILL.md` 在参考文档索引、选题步骤与加载顺序中补充该文档入口；文学短篇主流程、反转非义务、与 `story-short-write` / `yanyan-story-craft` 的跨包边界不变。
+- 同步更新 `README.md` 文件索引、`references/sources-and-further-reading.md` 出处与口径说明，以及 `references/platform-hit-patterns.md` 的交叉入口。
+- 更新 `SKILL.md` 至 v1.9.0（仅改 `metadata.version` / `metadata.updated`，其余 frontmatter 键保留）。`STORY-WORD-20261201`（`references/word-export-format.md`）未改动。既有历史 changelog 条目未改。
+
 ## 1.8.0 · 2026-12-21
 - 据 2026-12-21 番茄短故事已签约账号「迪克猪」13 篇实战数据的六维复盘，沉淀 5 条已验证的短篇写作与番茄发布改进；文学短篇主流程、反转非义务、与 `story-short-write` / `yanyan-story-craft` 的跨包边界不变。
 - **番茄封面书名+笔名硬规范**：`SKILL.md`、`references/platform-hit-patterns.md` 及番茄交付检查表写明，封面必须清晰包含与后台一致的书名与作者笔名，严禁向番茄交付无字纯图；生成后须缩至列表缩略图尺寸抽检书名可读性；已签约作品可按需补换带字封面。纠正 1.7.0「画面无文字」口径。

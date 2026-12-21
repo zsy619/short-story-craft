@@ -16,6 +16,8 @@
 
 2026-12-21 升级至 1.8.0：据番茄短故事已签约账号「迪克猪」13 篇实战数据的六维复盘，写入封面书名+笔名硬规范、数据诊断前置核查、开篇反慢热与反长倒叙、结尾去鸡汤，以及发稿节奏与发布复盘台账。文学短篇主流程与跨包边界不变。详见 [CHANGELOG.md](CHANGELOG.md)。
 
+2026-12-21 升级至 1.9.0：据同日北京时间公开榜单调研，新增跨平台热门短篇母题规律与番茄/盐言差异化改写切入，见 [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md)。只收方法论与口径纪律，不收录原榜作品正文。文学短篇主流程与跨包边界不变。详见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 给谁用
 
 用本包写或改这些稿：
@@ -132,6 +134,7 @@
 | [references/chinese-short-story-tradition.md](references/chinese-short-story-tradition.md) | 鲁迅及现当代评论中的中文短篇、微型小说要点 |
 | [references/writing-compass.md](references/writing-compass.md) | 《冰火小说写作罗盘》的短篇适配：第一眼、同路人、差额、张放与余味债、不裁决 |
 | [references/platform-hit-patterns.md](references/platform-hit-patterns.md) | 五篇用户提供的平台短篇样本：手法抽取、可迁移项，以及与 `story-short-write` 的分界；含 2026-12-21 番茄职场专题、封面书名+笔名硬规范、数据诊断前置核查、发稿节奏与发布复盘台账 |
+| [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md) | 2026-12-21 公开榜单观察：跨平台生态差异、Top 10 高热母题、番茄/盐言独立重构铁律与榜单口径纪律 |
 | [references/self-check-short.md](references/self-check-short.md) | 老朱提供的《小说自检清单》短篇适配版：五道门二值判定、20 条速检、找人测 |
 | [references/glossary-index.md](references/glossary-index.md) | 短篇术语表入口：5 张词表共 196 条与来源表，来源编号与平台数字纪律 |
 | [references/examples.md](references/examples.md) | 典型、残缺、对抗三类示例；第 4 节是平台手法的新编练习，不录原作 |
