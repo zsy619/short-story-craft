@@ -18,6 +18,8 @@
 
 2026-12-23 升级至 1.10.0：据 2026-12-22 番茄短故事 14 过 vs 4 拒实证对照与 2026 新版番茄签约审核规则调研，新增 [references/fanqie-short-review-rules.md](references/fanqie-short-review-rules.md)（签约编辑硬审核维度、拒签红线与高发死因表、前 300/1000 字与 40% 卡点强钩清单、情绪密度与格式自检、与文学短篇/盐言边界）。文学短篇主流程与跨包边界不变。详见 [CHANGELOG.md](CHANGELOG.md)。
 
+2026-12-23 升级至 1.11.0：据同日番茄短故事拒稿复盘（14 篇过审/已签约 vs 9 篇被拒，含 5 个全新草稿 ID 数分钟内被拒），在 [references/fanqie-short-review-rules.md](references/fanqie-short-review-rules.md) 增补反机械指纹与 30%/40% 双卡点红线（段长 CV `0.68–0.80`、字数下限、网文套话词、零格式残缺、去报告化结尾、发布节奏防风控）。文学短篇主流程与跨包边界不变。详见 [CHANGELOG.md](CHANGELOG.md)。
+
 2026-12-21 升级至 1.9.0：据同日北京时间公开榜单调研，新增跨平台热门短篇母题规律与番茄/盐言差异化改写切入，见 [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md)。只收方法论与口径纪律，不收录原榜作品正文。文学短篇主流程与跨包边界不变。详见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 给谁用
@@ -137,7 +139,7 @@
 | [references/writing-compass.md](references/writing-compass.md) | 《冰火小说写作罗盘》的短篇适配：第一眼、同路人、差额、张放与余味债、不裁决 |
 | [references/platform-hit-patterns.md](references/platform-hit-patterns.md) | 五篇用户提供的平台短篇样本：手法抽取、可迁移项，以及与 `story-short-write` 的分界；含 2026-12-21 番茄职场专题、封面书名+笔名硬规范、数据诊断前置核查、发稿节奏与发布复盘台账 |
 | [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md) | 2026-12-21 公开榜单观察：跨平台生态差异、Top 10 高热母题、番茄/盐言独立重构铁律与榜单口径纪律 |
-| [references/fanqie-short-review-rules.md](references/fanqie-short-review-rules.md) | 2026-12-23 番茄短故事签约过审硬规则：14 过 vs 4 拒实证反差、拒签红线表、40% 卡点强钩清单与拒稿重构自检 |
+| [references/fanqie-short-review-rules.md](references/fanqie-short-review-rules.md) | 2026-12-23 番茄短故事签约过审硬规则：14 过 vs 4 拒实证反差、拒签红线表、40% 卡点强钩清单、拒稿重构自检，以及 v1.11.0 反机械指纹与 30%/40% 双卡点红线 |
 | [references/self-check-short.md](references/self-check-short.md) | 老朱提供的《小说自检清单》短篇适配版：五道门二值判定、20 条速检、找人测 |
 | [references/glossary-index.md](references/glossary-index.md) | 短篇术语表入口：5 张词表共 196 条与来源表，来源编号与平台数字纪律 |
 | [references/examples.md](references/examples.md) | 典型、残缺、对抗三类示例；第 4 节是平台手法的新编练习，不录原作 |
