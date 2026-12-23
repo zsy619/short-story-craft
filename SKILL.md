@@ -1,7 +1,7 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
   updated: "2026-12-23"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
@@ -156,7 +156,7 @@ description: >-
   - [ ] 生成封面后已缩至列表缩略图尺寸，书名仍可读
   - [ ] 已签约作品若原封面无字，已按需补换带字封面
   - [ ] 提交确认弹窗里封面已绑定
-- 文学期刊的内容要求与 AI 使用声明：只引用目标刊物当期公开页，本技能未核实任何刊物的 AI 政策。转投盐言、番茄、七猫、晋江、阅文时，AI 参与范围按 novel-expert-team 的 platform-matrix 第三节（A/B/C 档，多平台取最严；盐言的 AI 规则未核实）。番茄封面、试读卡点、发稿节奏与数据诊断前置核查见 `references/platform-hit-patterns.md`；番茄短故事签约审核红线、14 过 vs 4 拒实证反差、40% 卡点与拒稿重构自检见 `references/fanqie-short-review-rules.md`。去 AI 腔是为了好读，不是为了躲检测。
+- 文学期刊的内容要求与 AI 使用声明：只引用目标刊物当期公开页，本技能未核实任何刊物的 AI 政策。转投盐言、番茄、七猫、晋江、阅文时，AI 参与范围按 novel-expert-team 的 platform-matrix 第三节（A/B/C 档，多平台取最严；盐言的 AI 规则未核实）。番茄封面、试读卡点、发稿节奏与数据诊断前置核查见 `references/platform-hit-patterns.md`；番茄短故事签约审核红线、14 过 vs 4 拒实证反差、40% 卡点与拒稿重构自检见 `references/fanqie-short-review-rules.md`。v1.11.0 起该页另含 2026-12-23 反机械指纹与 30%/40% 双卡点红线：段长 CV 目标 `0.68–0.80`，禁止把段落切均匀。去 AI 腔是为了好读，不是为了躲检测。
 
 ## 6. 参考加载顺序
 
@@ -168,7 +168,7 @@ description: >-
 - 写中文文学短篇或微型小说：加读 `references/chinese-short-story-tradition.md`
 - 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`。转投番茄时加读该页的封面书名+笔名硬规范、冷启动与数据诊断前置核查、发稿节奏与发布复盘台账
 - 跨平台热门母题、情绪机制、番茄/盐言差异化改写与榜单口径纪律：`references/cross-platform-hot-motifs.md`
-- 转投番茄短故事签约过审硬规则、拒签红线对照表、14 过 vs 4 拒实证反差与 40% 卡点自检：`references/fanqie-short-review-rules.md`
+- 转投番茄短故事签约过审硬规则、拒签红线对照表、14 过 vs 4 拒实证反差、40% 卡点自检，以及 v1.11.0 反机械指纹与 30%/40% 双卡点红线：`references/fanqie-short-review-rules.md`
 - 钉骨架或处理残缺/越界请求：对照 `references/examples.md`
 - 改定稿：`references/revision-checklist.md`（先诊断；去腔按架构 → 推进 → 字句；篇内连贯五查）；资料包迁来的短篇补充（开篇类型、悬念/伏笔/铺垫、公平竞赛、反注水、场景怎么接）见 `references/pack-supplements-short.md`
 - 需要回核出处或标明未核实项：`references/sources-and-further-reading.md`
