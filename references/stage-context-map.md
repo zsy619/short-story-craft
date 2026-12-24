@@ -1,0 +1,14 @@
+# 按写作阶段的最小上下文路由表（short-story-craft）
+
+机器可读版本：`references/stage-context-map.json`。用 `python3 scripts/compile_context.py --all` 查看每阶段加载字符数与相对全量的压缩比。
+
+| 阶段 | 做什么 | 加载 |
+|---|---|---|
+| ideation | 判断体裁与边界、开工五问、母题 | SKILL.md 角色/边界/开工小节、definition-and-length、母题库相关小节 |
+| outline_ir | 定核心情境、结构与结尾、写 Story IR | SKILL.md 第 2 步、structure-and-endings、writing-compass、character-and-point-of-view、story-ir-spec、标题道具与结局契约小节 |
+| draft_beat | 按节拍写正文 | SKILL.md 第 3 步、compression-and-omission、开篇张力、pack-supplements-short |
+| lint_repair | 跑门禁并定点返工 | SKILL.md 第 4、8 步、revision-checklist、一页纸速检、50 分评分卡 |
+| platform_compile | 单源生成各平台任务单 | single-source-multi-platform、番茄反机械指纹、双平台对照 |
+| export | 导出 Word | SKILL.md 第 7 步、word-export-format |
+
+原则：每个阶段只读该阶段需要的文件或小节；不删任何既有文件，功能不变。路由表只决定「先读什么」，用户明确要求时仍可加载其他参考。

@@ -1,0 +1,151 @@
+{
+  "ir_version": "1.0",
+  "meta": {
+    "title": "重组家庭第一顿饭要我交房租，我把外婆的遗嘱摆上桌",
+    "genre": "婚姻家庭",
+    "pov": "first_person",
+    "target_platforms": [
+      "fanqie",
+      "yanyan"
+    ],
+    "word_budget": {
+      "fanqie": [
+        13800,
+        14800
+      ],
+      "yanyan": [
+        12000,
+        20000
+      ]
+    },
+    "ending_emotion_contract": "cold_justice"
+  },
+  "title_prop_contract": {
+    "core_prop": "遗嘱",
+    "aliases": [
+      "外婆的遗嘱"
+    ],
+    "title_anchors": [
+      "遗嘱"
+    ],
+    "min_total_mentions": 3,
+    "required_acts": [
+      2,
+      3,
+      4
+    ]
+  },
+  "characters": [
+    {
+      "id": "c1",
+      "name": "乔麦",
+      "role": "protagonist",
+      "core_motive": "守住外婆留给自己的房子",
+      "hidden_secret": "",
+      "knowledge_boundaries": [
+        "开篇不知道继父是当年的担保人"
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "范德成",
+      "role": "antagonist",
+      "core_motive": "让儿子低价买下房子",
+      "hidden_secret": "当年骗走母亲八万元的担保人",
+      "knowledge_boundaries": [
+        "不知道遗嘱内容"
+      ]
+    }
+  ],
+  "foreshadowing_ledger": [
+    {
+      "id": "f1",
+      "prop_or_clue": "外婆遗嘱",
+      "setup_act": 2,
+      "payoff_act": 4,
+      "keywords": [
+        "遗嘱"
+      ]
+    },
+    {
+      "id": "f2",
+      "prop_or_clue": "八万元担保",
+      "setup_act": 2,
+      "payoff_act": 4,
+      "keywords": [
+        "八万"
+      ]
+    }
+  ],
+  "beat_sheet": [
+    {
+      "beat_id": "b1",
+      "act": 1,
+      "target_share": 0.15,
+      "conflict": "第一顿饭被要求交房租",
+      "turn": "主卧门锁被换",
+      "emotion_delta": "压抑",
+      "is_paywall_anchor": false
+    },
+    {
+      "beat_id": "b2",
+      "act": 2,
+      "target_share": 0.25,
+      "conflict": "寻找权属证据",
+      "turn": "拿到遗嘱",
+      "emotion_delta": "希望",
+      "is_paywall_anchor": true
+    },
+    {
+      "beat_id": "b3",
+      "act": 3,
+      "target_share": 0.3,
+      "conflict": "查出担保人身份",
+      "turn": "继父低价收购图谋败露",
+      "emotion_delta": "愤怒",
+      "is_paywall_anchor": false
+    },
+    {
+      "beat_id": "b4",
+      "act": 4,
+      "target_share": 0.3,
+      "conflict": "家庭聚会摊牌",
+      "turn": "摆出遗嘱、账本和信件",
+      "emotion_delta": "清算",
+      "is_paywall_anchor": false
+    }
+  ],
+  "platform_targets": {
+    "fanqie": {
+      "word_range": [
+        13800,
+        14800
+      ],
+      "paywall_pct": [
+        30
+      ],
+      "title_max_len": 25
+    },
+    "yanyan": {
+      "word_range": [
+        12000,
+        20000
+      ],
+      "paywall_pct": [
+        35,
+        42
+      ],
+      "paywall_target_pct": [
+        38,
+        42
+      ],
+      "section_titles_numbered": false
+    },
+    "literary": {
+      "word_range": [
+        3000,
+        20000
+      ]
+    }
+  }
+}
