@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.11.0"
-  updated: "2026-12-23"
+  version: "1.12.0"
+  updated: "2026-12-24"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
 ---
@@ -168,6 +168,7 @@ description: >-
 - 写中文文学短篇或微型小说：加读 `references/chinese-short-story-tradition.md`
 - 学平台爆款写法或对比打脸/追妻样本：`references/platform-hit-patterns.md`，示例第 4 节见 `references/examples.md`。转投番茄时加读该页的封面书名+笔名硬规范、冷启动与数据诊断前置核查、发稿节奏与发布复盘台账
 - 跨平台热门母题、情绪机制、番茄/盐言差异化改写与榜单口径纪律：`references/cross-platform-hot-motifs.md`
+- 头条/番茄热门母题的叙事功能萃取、标题—核心道具一致性、结局情绪契约、番茄↔盐言同源对照与番茄分类映射：`references/toutiao-motif-functions-20261224.md`
 - 转投番茄短故事签约过审硬规则、拒签红线对照表、14 过 vs 4 拒实证反差、40% 卡点自检，以及 v1.11.0 反机械指纹与 30%/40% 双卡点红线：`references/fanqie-short-review-rules.md`
 - 钉骨架或处理残缺/越界请求：对照 `references/examples.md`
 - 改定稿：`references/revision-checklist.md`（先诊断；去腔按架构 → 推进 → 字句；篇内连贯五查）；资料包迁来的短篇补充（开篇类型、悬念/伏笔/铺垫、公平竞赛、反注水、场景怎么接）见 `references/pack-supplements-short.md`

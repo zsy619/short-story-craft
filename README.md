@@ -139,6 +139,7 @@
 | [references/writing-compass.md](references/writing-compass.md) | 《冰火小说写作罗盘》的短篇适配：第一眼、同路人、差额、张放与余味债、不裁决 |
 | [references/platform-hit-patterns.md](references/platform-hit-patterns.md) | 五篇用户提供的平台短篇样本：手法抽取、可迁移项，以及与 `story-short-write` 的分界；含 2026-12-21 番茄职场专题、封面书名+笔名硬规范、数据诊断前置核查、发稿节奏与发布复盘台账 |
 | [references/cross-platform-hot-motifs.md](references/cross-platform-hot-motifs.md) | 2026-12-21 公开榜单观察：跨平台生态差异、Top 10 高热母题、番茄/盐言独立重构铁律与榜单口径纪律 |
+| [references/toutiao-motif-functions-20261224.md](references/toutiao-motif-functions-20261224.md) | 2026-12-24 头条/番茄 A/B 组母题的叙事功能萃取、标题—核心道具一致性、结局情绪契约、番茄↔盐言同源对照与番茄分类映射 |
 | [references/fanqie-short-review-rules.md](references/fanqie-short-review-rules.md) | 2026-12-23 番茄短故事签约过审硬规则：14 过 vs 4 拒实证反差、拒签红线表、40% 卡点强钩清单、拒稿重构自检，以及 v1.11.0 反机械指纹与 30%/40% 双卡点红线 |
 | [references/self-check-short.md](references/self-check-short.md) | 老朱提供的《小说自检清单》短篇适配版：五道门二值判定、20 条速检、找人测 |
 | [references/glossary-index.md](references/glossary-index.md) | 短篇术语表入口：5 张词表共 196 条与来源表，来源编号与平台数字纪律 |
