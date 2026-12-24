@@ -1,7 +1,7 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
   updated: "2026-12-24"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
@@ -178,6 +178,7 @@ description: >-
 - 整篇体检（开头留不留人、是否有场景差额、一口气、余味、视角）：`references/self-check-short.md`，老朱提供的《小说自检清单》短篇版，二值判定，【找人测】项交真人读者
 - 开篇前 300 字张力、反慢热与反长倒叙、结尾去鸡汤、双层反转闭环、中文去 AI 味与跨包分工：`references/hook-twist-and-deai.md`
 - 导出 Word：`references/word-export-format.md`
+- Story IR、统一叙事门禁、按阶段最小上下文、单源多平台任务单：`references/story-ir-spec.md`、`references/stage-context-map.md`、`references/single-source-multi-platform.md`（v1.13.0）
 
 ## 7. 导出 Word
 
@@ -205,3 +206,13 @@ python3 scripts/short_story_qa.py 稿件.md --title "短故事名称"
 - 去 AI 味按「先体检 → 锁声线 → 定向改弱项 → 复测」走，50 分评分卡与过关线（总分 ≥40 且每维 ≥7，最多 2 轮）见 `references/hook-twist-and-deai.md` 第五节。开篇「事情要从……说起」长倒叙信号、结尾「永远只属于我自己 / 只为自己活」一类套话，脚本只给非阻塞建议，不改退出码。Word 导出仍只按 `references/word-export-format.md`（`STORY-WORD-20261201`），不受本节影响。
 
 - 与同族技能分工：文学短篇/微型小说/Word 固定导出归本包；番茄等强情绪短平快归 `story-short-write`；知乎盐言归 `yanyan-story-craft`；若需三层研究级去 AI 味改前报告与复测对比，可移交 `lieflat-less-ai-tone`（商业写作/客户交付须提醒授权）。详表见 `references/hook-twist-and-deai.md`。
+
+## 9. Story IR 与统一叙事门禁（v1.13.0）
+
+表面统计（字数、段长、AI 词表、格式）过关不等于结构正确。写平台短篇或需要结构自检时，按下面顺序走；文学短篇主流程与跨包边界不变。
+
+1. **写前编译架构**：按 `references/story-ir-spec.md` 填 Story IR（模板 `assets/story-ir-template.json`），写明结局情绪契约、标题核心道具、伏笔账本与节拍卡点锚，然后 `python3 scripts/validate_story_ir.py story_ir.json`，ERROR 清零再动笔。
+2. **成稿门禁**：`python3 scripts/unified_story_linter.py 稿件.txt --platform fanqie|yanyan|literary --ir story_ir.json --title "书名"`。默认 shadow 只报告；blocking 项为标题—道具错位、结局情绪漂移、伏笔未埋/未回收，以及盐言带序号小节标题。番茄表面统计与卡点张力默认只作 warn（历史签约稿多数不满足现行表面窗口）。
+3. **定点返工**：按告警里的 `location`（小节、段落区间、百分比）只重写问题小节，再复测；不整篇推倒。
+4. **按阶段加载**：`python3 scripts/compile_context.py --stage <阶段>` 列出该阶段最小上下文（路由表 `references/stage-context-map.json`）。
+5. **多平台**：同一份 IR 用 `python3 scripts/compile_platform_brief.py story_ir.json --out <目录>` 生成番茄、盐言、文学短篇任务单，见 `references/single-source-multi-platform.md`。

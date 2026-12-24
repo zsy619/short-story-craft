@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.13.0 · 2026-12-24
+- 新增 Story IR：`scripts/story_ir_schema.json`、`scripts/validate_story_ir.py`、`references/story-ir-spec.md`、`assets/story-ir-template.json`。写前登记结局情绪契约、标题核心道具、人物动机与知情边界、伏笔账本、节拍与卡点锚、平台目标；校验器检查锚点映射、伏笔先后、节拍占比之和与卡点落位。
+- 新增 `scripts/unified_story_linter.py`（零 Token，只读）：番茄/盐言/文学短篇表面门禁，加标题—核心道具一致性、结局情绪契约、伏笔回收、卡点张力四类叙事门禁，以及定点返工定位（severity / code / location / evidence / fix_hint）。盐言付费点改用非空白字符口径仿真后台显示。默认 shadow 模式。
+- 新增 `scripts/compile_context.py` 与 `references/stage-context-map.json` / `.md`：按 ideation、outline_ir、draft_beat、lint_repair、platform_compile、export 六阶段列出最小上下文。
+- 新增 `scripts/compile_platform_brief.py` 与 `references/single-source-multi-platform.md`：同一份 IR 生成番茄、盐言、文学短篇三份任务单。
+- `SKILL.md` 升至 1.13.0，新增第 9 节接入上述工具，第 6 节补入口。既有流程、脚本与 `STORY-WORD-20261201` 不变。
+
 ## 1.12.0 · 2026-12-24
 - 据 2026-12-24 头条短故事 Top 10（第三方番茄短故事榜代理口径）A/B 组 10 个赛道及重构稿的复盘，新增 `references/toutiao-motif-functions-20261224.md`：十个母题的叙事功能与「文学短篇可迁移／仅限平台」标注、标题—核心道具一致性自检、结局情绪契约校验、番茄↔盐言同源母题差异化对照、番茄侧分类映射与「使用AI」草稿不保留的对照。只沉淀抽象结构与自检规则，不收录正文。
 - `SKILL.md` 第 6 节参考加载顺序补该文件入口；`references/revision-checklist.md` 物件一节补标题—道具与结局情绪两项勾选。`metadata.version` 改为 `1.12.0`，`metadata.updated` 改为 `2026-12-24`，其余 frontmatter 键保留。文学短篇主流程与跨包边界不变。

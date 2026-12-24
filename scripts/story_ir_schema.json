@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "story-ir-schema-1.0",
+  "title": "Story IR（故事中间表示）v1.0",
+  "description": "写作前先编译的故事架构。validate_story_ir.py 只用 Python 标准库实现本 schema 的必填、类型、枚举与跨字段约束。",
+  "type": "object",
+  "required": [
+    "meta",
+    "title_prop_contract",
+    "characters",
+    "foreshadowing_ledger",
+    "beat_sheet",
+    "platform_targets"
+  ],
+  "properties": {
+    "ir_version": {
+      "type": "string"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "pov",
+        "target_platforms",
+        "ending_emotion_contract"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2
+        },
+        "genre": {
+          "type": "string"
+        },
+        "pov": {
+          "type": "string",
+          "enum": [
+            "first_person",
+            "third_person",
+            "second_person",
+            "第一人称",
+            "第三人称",
+            "第二人称"
+          ]
+        },
+        "target_platforms": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fanqie",
+              "yanyan",
+              "literary"
+            ]
+          },
+          "minItems": 1
+        },
+        "word_budget": {
+          "type": "object"
+        },
+        "ending_emotion_contract": {
+          "type": "string",
+          "enum": [
+            "irreversible_regret",
+            "cold_justice",
+            "reconciliation",
+            "bittersweet_aftertaste",
+            "departure",
+            "open"
+          ]
+        }
+      }
+    },
+    "title_prop_contract": {
+      "type": "object",
+      "required": [
+        "core_prop",
+        "title_anchors"
+      ],
+      "properties": {
+        "core_prop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "title_anchors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "min_total_mentions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required_acts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role",
+          "core_motive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "core_motive": {
+            "type": "string"
+          },
+          "hidden_secret": {
+            "type": "string"
+          },
+          "knowledge_boundaries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "foreshadowing_ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prop_or_clue",
+          "setup_act",
+          "payoff_act",
+          "keywords"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prop_or_clue": {
+            "type": "string"
+          },
+          "setup_act": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "payoff_act": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "beat_sheet": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "act",
+          "target_share"
+        ],
+        "properties": {
+          "beat_id": {
+            "type": "string"
+          },
+          "act": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "target_share": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "conflict": {
+            "type": "string"
+          },
+          "turn": {
+            "type": "string"
+          },
+          "emotion_delta": {
+            "type": "string"
+          },
+          "is_paywall_anchor": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "platform_targets": {
+      "type": "object",
+      "properties": {
+        "fanqie": {
+          "type": "object"
+        },
+        "yanyan": {
+          "type": "object"
+        },
+        "literary": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "skill": "short-story-craft",
+  "version": "1.13.0",
+  "note": "按写作阶段的最小上下文路由表。compile_context.py 读取本表。条目 'file#小节前缀' 只取该小节。",
+  "stages": {
+    "ideation": [
+      "SKILL.md#角色、目标与红线",
+      "SKILL.md#边界处理",
+      "SKILL.md#1. 开工先问清",
+      "references/definition-and-length.md",
+      "references/cross-platform-hot-motifs.md#3. 跨平台 Top 10 高热短篇母题库",
+      "references/toutiao-motif-functions-20261224.md#1. 十个高频主题母题与可迁移叙事功能"
+    ],
+    "outline_ir": [
+      "SKILL.md#2. 定核心情境与一次不可逆转的变化",
+      "references/structure-and-endings.md",
+      "references/writing-compass.md",
+      "references/character-and-point-of-view.md",
+      "references/story-ir-spec.md",
+      "references/toutiao-motif-functions-20261224.md#2. 标题—核心道具一致性自检",
+      "references/toutiao-motif-functions-20261224.md#3. 结局情绪契约校验"
+    ],
+    "draft_beat": [
+      "SKILL.md#3. 写",
+      "references/compression-and-omission.md",
+      "references/hook-twist-and-deai.md#一、开篇前 300 字张力校验",
+      "references/pack-supplements-short.md"
+    ],
+    "lint_repair": [
+      "SKILL.md#4. 按清单修订",
+      "SKILL.md#8. 确定性脚本质检与跨包协作",
+      "references/revision-checklist.md",
+      "references/self-check-short.md#一页纸速检",
+      "references/hook-twist-and-deai.md#五、先体检后改写"
+    ],
+    "platform_compile": [
+      "references/single-source-multi-platform.md",
+      "references/fanqie-short-review-rules.md#七、反机械指纹与内容/节奏实证红线",
+      "references/toutiao-motif-functions-20261224.md#4. 双平台（番茄↔盐言）同源母题差异化对照"
+    ],
+    "export": [
+      "SKILL.md#7. 导出 Word",
+      "references/word-export-format.md"
+    ]
+  }
+}
