@@ -20,6 +20,15 @@
     4. FLAT_PAYWALL         卡点张力（番茄 30%/40% 窗口；盐言付费小节）。默认 warn：词面张力分是线索，
                             13 篇签约稿中有 3 篇低于阈值，直接 blocking 会超过 10% 误杀线。
   另: PLATFORM_FINGERPRINT 批量模板指纹（番茄「一、X」式序号小标题，warn）
+  Layer C 质量诊断（short v1.14.0 / yanyan v2.9.0，2026-12-25 秒拒对照实测；全部 warn，任何模式都不 blocking，不计入 score）
+    QUALITY_CV_COLLAPSE        段长 CV < 0.60（机械均切「豆腐块」；旧拒稿 v2 4/4 命中，签约 0/13）
+    QUALITY_LONG_SENTENCE      句长中位数 ≥ 32 且 ≥40 字长句占比 ≥ 35%（拒稿组中位 33 / 38.5%，签约组 26 / 22.6%）
+    QUALITY_TEMPLATE_LEXICON   成语表密度 ≥ 9.5/万字 且 AI50 ≥ 33/万字（拒稿组中位 10.27 / 44.3，签约组 7.99 / 31.09）
+    QUALITY_SHORT_BATCH_FORM   非空白 < 13275 且带文字的「一、X」序号小标题 ≥ 3（今日同批 5/5 命中，签约 0/13、批内过审 0/1）
+    QUALITY_CORNER_QUOTES      直角引号（签约 1/13 仅 4 个）
+    QUALITY_ENDING_SLOGAN      末段为旁白且含议论口号词（今日秒拒 #2 与过审 #3 都命中，只作提示）
+    QUALITY_MIDPOINT_SPOILER   30% 附近段落出现提前揭底词（今日秒拒 #4 命中）
+    注意：今日同批过审的 #3 与秒拒 #1/#2/#4 在上述文体指标上几乎相同，Layer C 是风险提示，不是拒稿判定。
 
 每条告警输出 severity / code / location(section, para_start..para_end, char_pct) / evidence / fix_hint，
 供定点返工：只重写问题小节。
@@ -505,6 +514,96 @@ def paywall_gate(doc, platform, pw_sim=None):
     return out, info
 
 
+
+# ---------------- Layer C 质量诊断（只 warn） ----------------
+CHENGYU_Q = ["理直气壮", "理所当然", "不动声色", "若无其事", "面不改色", "目瞪口呆", "不可思议", "难以置信", "显而易见", "毫无疑问",
+             "心安理得", "心照不宣", "心平气和", "哑口无言", "无言以对", "无可奈何", "无动于衷", "冷嘲热讽", "咄咄逼人", "盛气凌人",
+             "趾高气扬", "居高临下", "自以为是", "自作聪明", "天经地义", "名正言顺", "堂而皇之", "肆无忌惮", "有恃无恐", "得寸进尺",
+             "变本加厉", "恩将仇报", "落井下石", "一清二楚", "清清楚楚", "一五一十", "小心翼翼", "步步紧逼", "胸有成竹", "斩钉截铁",
+             "振振有词", "口口声声", "煞有介事", "装模作样", "面面相觑", "议论纷纷", "七嘴八舌", "鸦雀无声", "灯火通明", "焕然一新",
+             "鸡飞狗跳", "天翻地覆", "撕心裂肺", "精疲力竭", "疲惫不堪", "焦头烂额", "狼狈不堪", "身败名裂", "一无所有", "众叛亲离",
+             "白手起家", "扬眉吐气", "顺藤摸瓜", "真相大白", "水落石出", "原形毕露", "一目了然", "滔滔不绝", "历历在目", "恍如隔世",
+             "相依为命", "喜新厌旧", "罪有应得", "自食恶果", "自作自受", "狗急跳墙", "垂死挣扎", "追悔莫及", "后悔莫及", "尘埃落定",
+             "不怒自威", "得意洋洋", "幸灾乐祸", "滴水不漏", "越俎代庖", "不知所措", "手足无措", "惊慌失措", "措手不及"]
+SLOGAN_Q = ["从来不是", "从不该", "才真正", "才都能", "真正值得", "余生的每一", "这就是人生", "人生从来"]
+SPOILER_Q = ["这哪是", "纸包不住火", "弥天大案", "真相就是", "原来这一切都是"]
+DESC_HEAD_Q = re.compile(r"^[一二三四五六七八九十]+、\S+")
+
+
+def _quality_paras(doc):
+    return [p for p in doc.paras if not p["heading"]]
+
+
+def quality_metrics(doc):
+    raw = doc.raw
+    body_paras = _quality_paras(doc)
+    body = "\n".join(p["text"] for p in body_paras)
+    ns = non_ws(raw)
+    pl = [p["len"] for p in body_paras] or [0]
+    mean = st.mean(pl) or 1
+    sents = [x.strip() for x in re.split(r"(?<=[。！？!?])", body) if re.search(r"[\u4e00-\u9fff]", x)]
+    sl = [non_ws(x) for x in sents] or [0]
+    desc_heads = [p for p in doc.paras if p["heading"] and DESC_HEAD_Q.match(p["text"]) and not re.fullmatch(r"[一二三四五六七八九十]+、", p["text"])]
+    total = sum(p["len"] for p in body_paras) or 1
+    cum = 0
+    mid = ""
+    mid_para = None
+    for i, p in enumerate(doc.paras):
+        if p["heading"]:
+            continue
+        cum += p["len"]
+        if mid_para is None and cum / total * 100 >= 29.5:
+            mid = p["text"]
+            mid_para = i + 1
+    last = body_paras[-1]["text"] if body_paras else ""
+    return {
+        "non_ws_chars": ns,
+        "para_cv": round(st.pstdev(pl) / mean, 3),
+        "sent_median": st.median(sl),
+        "sent_long_pct_ge40": round(sum(1 for x in sl if x >= 40) / len(sl) * 100, 1),
+        "chengyu_per_10k": round(sum(body.count(w) for w in CHENGYU_Q) / max(ns, 1) * 10000, 2),
+        "ai50_per_10k": round(sum(raw.count(w) for w in AI50) / max(ns, 1) * 10000, 2),
+        "descriptive_numbered_heads": len(desc_heads),
+        "corner_quote_count": raw.count("「") + raw.count("」") + raw.count("『") + raw.count("』"),
+        "midpoint_para": mid_para,
+        "midpoint_spoiler_hits": [w for w in SPOILER_Q if w in mid],
+        "last_para_slogan_hits": [w for w in SLOGAN_Q if w in last] if not last.startswith(("“", "\"", "「")) else [],
+    }
+
+
+def layer_c_quality(doc, platform):
+    q = quality_metrics(doc)
+    out = []
+    if q["para_cv"] < 0.60:
+        out.append(finding("warn", "QUALITY_CV_COLLAPSE", "C", {},
+                           f"段长 CV {q['para_cv']} < 0.60，段落长短过于均匀（旧拒稿 v2 机械切段后为 0.45–0.53）",
+                           "不要用脚本统一切段；把冲突对白拆成短段，把关键场景写成较长段，恢复长短交错"))
+    if q["sent_median"] >= 32 and q["sent_long_pct_ge40"] >= 35:
+        out.append(finding("warn", "QUALITY_LONG_SENTENCE", "C", {},
+                           f"句长中位数 {q['sent_median']} 字、≥40 字长句占 {q['sent_long_pct_ge40']}%（签约组中位 26 字 / 22.6%）",
+                           "把多重定语和连串分句拆开，动作与对白用短句落地；不要为凑字数拉长句子"))
+    if q["chengyu_per_10k"] >= 9.5 and q["ai50_per_10k"] >= 33:
+        out.append(finding("warn", "QUALITY_TEMPLATE_LEXICON", "C", {},
+                           f"成语表 {q['chengyu_per_10k']}/万字、AI50 {q['ai50_per_10k']}/万字（签约组中位 7.99 / 31.09）",
+                           "把成语和神态套话换成这个人物才会做的具体动作、物件或原话"))
+    if platform == "fanqie" and q["non_ws_chars"] < 13275 and q["descriptive_numbered_heads"] >= 3:
+        out.append(finding("warn", "QUALITY_SHORT_BATCH_FORM", "C", {},
+                           f"非空白 {q['non_ws_chars']} 字 < 13275，且有 {q['descriptive_numbered_heads']} 个带文字的「一、X」序号小标题",
+                           "补足有效情节到签约稿常见长度（约 1.38–1.5 万字），序号小标题改为无序号分隔或删去；此项是同批风险提示，今日同批过审稿也同样命中"))
+    if q["corner_quote_count"] and platform != "fanqie":  # 番茄已由 FANQIE_FORBIDDEN_MARKS 报告直角引号
+        out.append(finding("warn", "QUALITY_CORNER_QUOTES", "C", {},
+                           f"直角引号/双直角引号 {q['corner_quote_count']} 个", "统一改为弯引号“”"))
+    if q["last_para_slogan_hits"]:
+        out.append(finding("warn", "QUALITY_ENDING_SLOGAN", "C", {"para": doc.n},
+                           f"末段旁白含议论口号词：{'、'.join(q['last_para_slogan_hits'])}",
+                           "删掉替读者总结道理的末段，停在人物的动作、物件或一句原话上"))
+    if q["midpoint_spoiler_hits"]:
+        out.append(finding("warn", "QUALITY_MIDPOINT_SPOILER", "C", {"para": q["midpoint_para"], "char_pct": 30.0},
+                           f"30% 附近段落提前揭底：{'、'.join(q['midpoint_spoiler_hits'])}",
+                           "卡点处只露证据或反常，不由叙述者宣布真相；把揭底移到卡点之后"))
+    return out, q
+
+
 # ---------------- main ----------------
 def lint(path, platform, ir=None, mode="shadow", title=None, paywall_section=None):
     raw = Path(path).read_text(encoding="utf-8")
@@ -539,13 +638,19 @@ def lint(path, platform, ir=None, mode="shadow", title=None, paywall_section=Non
     f, info = paywall_gate(doc, platform, pw)
     findings += f
     details["paywall_hook"] = info
+    f, q = layer_c_quality(doc, platform)
+    findings += f
+    details["quality"] = q
     blocking = [x for x in findings if x["severity"] == "blocking"]
     warn = [x for x in findings if x["severity"] == "warn"]
-    score = max(0, 100 - 15 * len(blocking) - 3 * len(warn))
+    # Layer C 只作诊断，不计入 score，保持既有分数口径可比
+    warn_scored = [x for x in warn if x.get("layer") != "C"]
+    score = max(0, 100 - 15 * len(blocking) - 3 * len(warn_scored))
     return {
         "path": str(path), "platform": platform, "mode": mode, "title": doc.title,
         "sections": len(doc.sections), "paragraphs": doc.n,
         "blocking_count": len(blocking), "warn_count": len(warn),
+        "quality_warn_count": len([x for x in warn if x.get("layer") == "C"]),
         "blocking_codes": sorted({x["code"] for x in blocking}),
         "all_codes": sorted({x["code"] for x in findings}),
         "score": score, "passed": not blocking,

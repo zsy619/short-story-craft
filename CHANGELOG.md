@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.14.0 · 2026-12-25
+- 新增 `references/fanqie-quality-gate-checklist.md`：番茄短故事质量门禁与反秒拒清单（写前/写中/审稿），附 2026-12-25 同批对照实测数据与「不能下的结论」。
+- `scripts/unified_story_linter.py` 新增 Layer C 质量诊断：`QUALITY_CV_COLLAPSE`、`QUALITY_LONG_SENTENCE`、`QUALITY_TEMPLATE_LEXICON`、`QUALITY_SHORT_BATCH_FORM`、`QUALITY_CORNER_QUOTES`、`QUALITY_ENDING_SLOGAN`、`QUALITY_MIDPOINT_SPOILER`。全部 warn，shadow 与 enforce 都不 blocking；不计入 score，既有分数口径不变。JSON 新增 `details.quality` 与 `quality_warn_count`。
+- `references/stage-context-map.json` / `.md`：新清单只在 lint_repair 与 platform_compile 阶段加载。
+- `SKILL.md` 第 9 节新增第 6 条，指向质量诊断与清单。既有脚本接口与 blocking 规则不变。
+
 ## 1.13.0 · 2026-12-24
 - 新增 Story IR：`scripts/story_ir_schema.json`、`scripts/validate_story_ir.py`、`references/story-ir-spec.md`、`assets/story-ir-template.json`。写前登记结局情绪契约、标题核心道具、人物动机与知情边界、伏笔账本、节拍与卡点锚、平台目标；校验器检查锚点映射、伏笔先后、节拍占比之和与卡点落位。
 - 新增 `scripts/unified_story_linter.py`（零 Token，只读）：番茄/盐言/文学短篇表面门禁，加标题—核心道具一致性、结局情绪契约、伏笔回收、卡点张力四类叙事门禁，以及定点返工定位（severity / code / location / evidence / fix_hint）。盐言付费点改用非空白字符口径仿真后台显示。默认 shadow 模式。

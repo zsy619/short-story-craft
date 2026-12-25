@@ -12,3 +12,8 @@
 | export | 导出 Word | SKILL.md 第 7 步、word-export-format |
 
 原则：每个阶段只读该阶段需要的文件或小节；不删任何既有文件，功能不变。路由表只决定「先读什么」，用户明确要求时仍可加载其他参考。
+
+## 质量清单的加载阶段（1.14.0）
+
+- `references/fanqie-quality-gate-checklist.md` 只在 lint_repair（跑门禁、定点返工）和 platform_compile（平台适配）两个阶段加载；其他阶段不加载，避免膨胀上下文。
+- Layer C 质量诊断全部是 warn，只提示风险，不是拒稿判定。
