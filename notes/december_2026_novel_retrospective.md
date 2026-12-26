@@ -203,6 +203,9 @@
 
 ## 八、Git 提交结果
 
-- [x] 本地已提交：short-story-craft 分支 `feat/december-retrospective-v1.14.1`；yanyan-story-craft 分支 `feat/december-retrospective-v2.9.1`。
-- [ ] 推送：`git push` 失败，报错「could not read Username for 'https://github.com': No such device or address」，本机没有 GitHub 推送凭据。因此 PR 未创建、未合并；远端 main 仍停在 1.14.0（`f017218`）与 2.9.0（`2bcf053`）。已提交的分支只在本机 `/workspace/retro_dec2026/work_short` 与 `work_yanyan`。
+- [x] 本地已提交：short-story-craft 分支 `feat/december-retrospective-v1.14.1`；yanyan-story-craft 分支 `feat/december-retrospective-v2.9.1`。本机 `git push` 当时失败，报错「could not read Username for 'https://github.com': No such device or address」。
+- [x] 之后已提交并合并到 GitHub main：
+  - short-story-craft：[PR #14](https://github.com/zsy619/short-story-craft/pull/14) 已合并，main 为 `cede02e`，版本 1.14.1。相对上一版 main `f017218` 只改 6 个文件：`CHANGELOG.md`、`SKILL.md`、`notes/december_2026_novel_retrospective.md`、`references/december-2026-review-lessons.md`、`references/stage-context-map.json`、`references/stage-context-map.md`。
+  - yanyan-story-craft：[PR #10](https://github.com/zsy619/yanyan-story-craft/pull/10) 已合并，main 为 `5cd6e34`，版本 2.9.1。相对上一版 main `2bcf053` 只改 6 个文件：`CHANGELOG.md`、`SKILL.md`、`knowledge/K10-lessons/december_2026_novel_retrospective.md`、`references/december-2026-review-lessons.md`、`references/stage-context-map.json`、`references/stage-context-map.md`。
+- [x] 合并后的这 6 个文件与本地修订逐一比对，内容一致。未提交 `scripts/__pycache__/`。
 - [x] 本地安装已同步到 `/home/box/agent-data/workflows/short-story-craft/`（1.14.1）与 `/home/box/agent-data/workflows/yanyan-story-craft/`（2.9.1）。
