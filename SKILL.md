@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.14.0"
-  updated: "2026-12-25"
+  version: "1.14.1"
+  updated: "2026-12-26"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
 ---
@@ -180,6 +180,7 @@ description: >-
 - 导出 Word：`references/word-export-format.md`
 - Story IR、统一叙事门禁、按阶段最小上下文、单源多平台任务单：`references/story-ir-spec.md`、`references/stage-context-map.md`、`references/single-source-multi-platform.md`（v1.13.0）
 - 番茄投稿前自检或收到「不符合平台质量要求」后复盘：`references/fanqie-quality-gate-checklist.md`（v1.14.0，配合 Linter Layer C 质量诊断）
+- 月度复盘、审核结果台账、读者数据与关注口径、证据分级：`references/december-2026-review-lessons.md`（v1.14.1）
 
 ## 7. 导出 Word
 
@@ -218,3 +219,4 @@ python3 scripts/short_story_qa.py 稿件.md --title "短故事名称"
 4. **按阶段加载**：`python3 scripts/compile_context.py --stage <阶段>` 列出该阶段最小上下文（路由表 `references/stage-context-map.json`）。
 5. **多平台**：同一份 IR 用 `python3 scripts/compile_platform_brief.py story_ir.json --out <目录>` 生成番茄、盐言、文学短篇任务单，见 `references/single-source-multi-platform.md`。
 6. **质量诊断（v1.14.0）**：同一命令还会输出 Layer C 质量诊断（`QUALITY_*`，全部 warn，不计入 score）：段长 CV 塌陷、长句偏多、成语与 AI 套话偏高、偏短且带序号小标题、直角引号、末段旁白议论、30% 处提前揭底。番茄投稿前或收到「不符合平台质量要求」后，对照 `references/fanqie-quality-gate-checklist.md` 逐条处理。注意：2026-12-25 同批对照里，过审稿与秒拒稿在这些指标上几乎相同，Layer C 只提示风险，不能当作拒稿原因或过稿保证。
+7. **12 月复盘教训（v1.14.1）**：记录审核结果、做拒稿或月度复盘、整理展现/阅读/关注等读者数据时，读 `references/december-2026-review-lessons.md`。复盘逐条标注证据等级；没有的数据写「未取得」；内部 lint 分数不写成过审保证；Layer C 仍全部为 warn。该文件在 lint_repair 与 platform_compile 阶段加载。

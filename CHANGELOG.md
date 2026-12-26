@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.14.1 · 2026-12-26
+- 据 2026-12 月小说复盘，新增 `references/december-2026-review-lessons.md`：证据分级（截图 / 本地记录 / 会话记录 / 未取得）、审核结果台账、读者数据与关注口径、结论写法（区分证据、相关、假设；内部质检不等于过审）、写作卫生项（与过审关系未证实）。
+- `references/stage-context-map.json` / `.md`：新文件挂到 lint_repair 与 platform_compile。`SKILL.md` 第 6 节、第 9 节加入口，版本升至 1.14.1。
+- 复盘笔记全文存入 `notes/december_2026_novel_retrospective.md`。
+- 未改脚本；Layer C 质量诊断保持 warn-only。
+
 ## 1.14.0 · 2026-12-25
 - 新增 `references/fanqie-quality-gate-checklist.md`：番茄短故事质量门禁与反秒拒清单（写前/写中/审稿），附 2026-12-25 同批对照实测数据与「不能下的结论」。
 - `scripts/unified_story_linter.py` 新增 Layer C 质量诊断：`QUALITY_CV_COLLAPSE`、`QUALITY_LONG_SENTENCE`、`QUALITY_TEMPLATE_LEXICON`、`QUALITY_SHORT_BATCH_FORM`、`QUALITY_CORNER_QUOTES`、`QUALITY_ENDING_SLOGAN`、`QUALITY_MIDPOINT_SPOILER`。全部 warn，shadow 与 enforce 都不 blocking；不计入 score，既有分数口径不变。JSON 新增 `details.quality` 与 `quality_warn_count`。
