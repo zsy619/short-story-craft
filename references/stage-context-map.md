@@ -17,3 +17,7 @@
 
 - `references/fanqie-quality-gate-checklist.md` 只在 lint_repair（跑门禁、定点返工）和 platform_compile（平台适配）两个阶段加载；其他阶段不加载，避免膨胀上下文。
 - Layer C 质量诊断全部是 warn，只提示风险，不是拒稿判定。
+
+## 12 月复盘教训的加载阶段（1.14.1）
+
+- `references/december-2026-review-lessons.md` 与质量清单一样，只在 lint_repair 和 platform_compile 两个阶段加载。
