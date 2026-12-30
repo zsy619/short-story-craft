@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.14.2 · 2026-12-30
+- 据番茄作家课堂（https://fanqienovel.com/writer/zone/tutorial）五个栏目 314 篇公开文章及课堂内链的平台公告，新增 `references/fanqie-writer-academy.md`：短故事篇幅三层口径（官方定义 200 字–3 万字、大于 6000 字可申签；课堂建议 3000 字及以上；账号实证目标另标）、选题、书名五类、导语四类与前三行、正文格式/节奏/逻辑三类低质问题、人设主线爽点、分类写法提示、平台低质内容与 AI 粗制滥造口径、投稿前加查。
+- `SKILL.md` 第 6 节加入口：只在转投番茄短故事时读，写文学短篇时不读。版本升至 1.14.2。
+- `references/stage-context-map.json` / `.md`：新文件只在 lint_repair 与 platform_compile 阶段加载。
+- 未改脚本；未改既有番茄实证规则；课堂没有给出短故事审核不通过的原因，本版不推断。
+
 ## 1.14.1 · 2026-12-26
 - 据 2026-12 月小说复盘，新增 `references/december-2026-review-lessons.md`：证据分级（截图 / 本地记录 / 会话记录 / 未取得）、审核结果台账、读者数据与关注口径、结论写法（区分证据、相关、假设；内部质检不等于过审）、写作卫生项（与过审关系未证实）。
 - `references/stage-context-map.json` / `.md`：新文件挂到 lint_repair 与 platform_compile。`SKILL.md` 第 6 节、第 9 节加入口，版本升至 1.14.1。
