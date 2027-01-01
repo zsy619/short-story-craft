@@ -145,6 +145,7 @@
 | [references/glossary-index.md](references/glossary-index.md) | 短篇术语表入口：5 张词表共 196 条与来源表，来源编号与平台数字纪律 |
 | [references/examples.md](references/examples.md) | 典型、残缺、对抗三类示例；第 4 节是平台手法的新编练习，不录原作 |
 | [references/trigger-and-test.md](references/trigger-and-test.md) | 召回正反例、三类任务的通过标准、保存前的出厂自检表 |
+| [references/oh-story-craft-supplement.md](references/oh-story-craft-supplement.md) | 修订辅助检查：同一件事说了三遍、一场之内的因果断口、重场戏展开、删过程留结果、作者只说感受时的定位（v1.15.0，改写自 oh-story） |
 | [references/sources-and-further-reading.md](references/sources-and-further-reading.md) | 出处、查阅日期、未核实项，以及版权与引用边界 |
 | [references/word-export-format.md](references/word-export-format.md) | 短篇 Word 版式：单独封面、章题另起页、宋体正文，以及字号、行距、页边距与核对 |
 

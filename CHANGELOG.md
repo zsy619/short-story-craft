@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.15.0 · 2027-01-01
+- 萃取 oh-story（https://github.com/zenstory-ai/oh-story，commit `8db1929088b7aa46714470a4cf460ae01bd433c4`，MIT 许可证），新增 `references/oh-story-craft-supplement.md`：同一件事说了三遍、一场之内的因果断口、重场戏的展开、删过程留结果、修订时补问两句、作者只说感受时的定位。只收能服务文学短篇单一效果的检查，改写成文学短篇口径；导语、付费卡点、打脸爽点、平台字数等平台短平快规则不收。
+- `SKILL.md` 第 6 节参考加载顺序加入口，版本升至 1.15.0。`README.md` 参考文件表加一行。
+- `references/stage-context-map.json` / `.md`：新文件只在 lint_repair 阶段加载。
+- 未改脚本；五道门、修订清单与文学短篇边界不变。
+
 ## 1.14.2 · 2026-12-30
 - 据番茄作家课堂（https://fanqienovel.com/writer/zone/tutorial）五个栏目 314 篇公开文章及课堂内链的平台公告，新增 `references/fanqie-writer-academy.md`：短故事篇幅三层口径（官方定义 200 字–3 万字、大于 6000 字可申签；课堂建议 3000 字及以上；账号实证目标另标）、选题、书名五类、导语四类与前三行、正文格式/节奏/逻辑三类低质问题、人设主线爽点、分类写法提示、平台低质内容与 AI 粗制滥造口径、投稿前加查。
 - `SKILL.md` 第 6 节加入口：只在转投番茄短故事时读，写文学短篇时不读。版本升至 1.14.2。
