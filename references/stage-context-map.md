@@ -25,3 +25,7 @@
 ## 番茄作家课堂方法的加载阶段（1.14.2）
 
 - `references/fanqie-writer-academy.md` 只在目标平台是番茄短故事时，于 lint_repair 和 platform_compile 两个阶段加载；写文学短篇时不加载。
+
+## oh-story 文学短篇可迁移方法的加载阶段（1.15.0）
+
+- `references/oh-story-craft-supplement.md` 只在 lint_repair（修订）阶段加载。

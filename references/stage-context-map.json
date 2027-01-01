@@ -1,6 +1,6 @@
 {
   "skill": "short-story-craft",
-  "version": "1.14.2",
+  "version": "1.15.0",
   "note": "按写作阶段的最小上下文路由表。compile_context.py 读取本表。条目 'file#小节前缀' 只取该小节。",
   "stages": {
     "ideation": [
@@ -34,7 +34,8 @@
       "references/hook-twist-and-deai.md#五、先体检后改写",
       "references/fanqie-quality-gate-checklist.md",
       "references/december-2026-review-lessons.md",
-      "references/fanqie-writer-academy.md"
+      "references/fanqie-writer-academy.md",
+      "references/oh-story-craft-supplement.md"
     ],
     "platform_compile": [
       "references/single-source-multi-platform.md",

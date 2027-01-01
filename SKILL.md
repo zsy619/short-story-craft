@@ -1,8 +1,8 @@
 ---
 name: short-story-craft
 metadata:
-  version: "1.14.2"
-  updated: "2026-12-26"
+  version: "1.15.0"
+  updated: "2027-01-01"
 description: >-
   文学短篇与微型小说构思、写作与修订；产出短篇、骨架或修订意见；含修订清单、写作罗盘、五道门。用户说写改短篇/微型、按文学短篇或写作罗盘、导出Word、提到余味留白精修时使用。平台短平快或打脸追妻：有story-short-write则改走；未装则盐言改yanyan-story-craft，其他拒用本包。
 ---
@@ -181,6 +181,7 @@ description: >-
 - Story IR、统一叙事门禁、按阶段最小上下文、单源多平台任务单：`references/story-ir-spec.md`、`references/stage-context-map.md`、`references/single-source-multi-platform.md`（v1.13.0）
 - 番茄投稿前自检或收到「不符合平台质量要求」后复盘：`references/fanqie-quality-gate-checklist.md`（v1.14.0，配合 Linter Layer C 质量诊断）
 - 月度复盘、审核结果台账、读者数据与关注口径、证据分级：`references/december-2026-review-lessons.md`（v1.14.1）
+- 修订时的辅助检查（同一件事说了三遍、一场之内的因果断口、重场戏展开、删过程留结果、作者只说感受时的定位；改写自 oh-story，不含平台短平快规则）：`references/oh-story-craft-supplement.md`（v1.15.0）
 - 转投番茄短故事时的官方课堂方法：书名五类、导语前三行与约 300 字、正文格式/节奏/逻辑三类低质问题、人设主线爽点、平台低质内容与 AI 粗制滥造口径：`references/fanqie-writer-academy.md`（v1.14.2）。写文学短篇时不读
 
 ## 7. 导出 Word
